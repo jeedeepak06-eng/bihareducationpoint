@@ -85,10 +85,15 @@ $("loginBtn").onclick=async()=>{
  }catch(e){$("msg").textContent="Login failed: "+e.message}
 };
 
-onAuthStateChanged(auth,async user=>{
- if(user && user.uid===ADMIN_UID=dKY5ZLXJpOelodhL1iGIcm5l4BM2){
- $("login").style.display="none";
- $("dashboard").style.display="block";
+onAuthStateChanged(auth, async user => {
+  if (user && user.uid === dKY5ZLXJpOelodhL1iGIcm5l4BM2) {
+    $("login").style.display = "none";
+    $("dashboard").style.display = "block";
+  } else {
+    $("login").style.display = "block";
+    $("dashboard").style.display = "none";
+  }
+});
  await load();
  }else{
  $("login").style.display="block";
