@@ -3,101 +3,164 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bihar Education Point Admin</title>
 <style>
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f1f5f9;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:100vh;
-}
-.box{
-  width:90%;
-  max-width:380px;
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  box-shadow:0 5px 25px #0002;
-}
-h2{text-align:center;color:#082b66}
-input,button{
-  width:100%;
-  padding:13px;
-  margin:10px 0;
-  box-sizing:border-box;
-  border-radius:8px;
-}
-input{border:1px solid #ccc}
-button{
-  background:#0757c9;
-  color:white;
-  border:0;
-  font-weight:bold;
-}
-#msg{text-align:center;color:#c00}
+body{font-family:Arial;background:#eef3f9;margin:0;padding:20px}
+.box{max-width:650px;margin:auto;background:white;padding:20px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#0757c9;color:white;border:0;border-radius:7px}
+.item{padding:12px;border:1px solid #ddd;margin:10px 0;border-radius:8px}
+#dashboard{display:none}
 </style>
 </head>
 <body>
-
 <div class="box">
-<h2>🎓 Admin Login</h2>
+<h2>🎓 Bihar Education Point Admin</h2>
 
-<form id="loginForm">
-<input id="email" type="email"
-placeholder="Admin Email" required>
-
-<input id="password" type="password"
-placeholder="Password" required>
-
-<button type="submit">Login</button>
-</form>
-
+<div id="login">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
 <p id="msg"></p>
 </div>
 
+<div id="dashboard">
+<h3>Publish Education Update</h3>
+<input id="title" placeholder="Update Title">
+<select id="category">
+<option>Latest Updates</option>
+<option>Results</option>
+<option>Jobs</option>
+<option>Admission</option>
+<option>Scholarship</option>
+<option>Important Links</option>
+</select>
+<input id="url" type="url" placeholder="Official URL">
+<input id="description" placeholder="Description">
+<button id="save">Publish Update</button>
+<button id="logout">Logout</button>
+<h3>Published Updates</h3>
+<div id="list"></div>
+</div>
+</div>
+
 <script type="module">
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
- getAuth,
- signInWithEmailAndPassword
-}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+getAuth,signInWithEmailAndPassword,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_APP_ID"
+import {
+getFirestore,collection,addDoc,getDocs,
+deleteDoc,doc,updateDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"YOUR_API_KEY",
+ authDomain:"YOUR_PROJECT.firebaseapp.com",
+ projectId:"YOUR_PROJECT_ID",
+ appId:"YOUR_APP_ID"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const ADMIN_UID="dKY5ZLXJpOelodhL1iGIcm5e4BM2";
 
-document.getElementById("loginForm")
-.addEventListener("submit", async (e)=>{
- e.preventDefault();
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const col=collection(db,"educationLinks");
 
- const email=document.getElementById("email").value;
- const password=document.getElementById("password").value;
- const msg=document.getElementById("msg");
+const $=id=>document.getElementById(id);
 
+$("loginBtn").onclick=async()=>{
  try{
-   await signInWithEmailAndPassword(auth,email,password);
-   msg.style.color="green";
-   msg.textContent="Login successful!";
-   // Next step: verify admin authorization
-   // and open secure dashboard
- }catch(error){
-   msg.textContent="Login failed. Email/password check karein.";
+ await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
+ }catch(e){$("msg").textContent="Login failed: "+e.message}
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(user && user.uid===ADMIN_UID){
+ $("login").style.display="none";
+ $("dashboard").style.display="block";
+ await load();
+ }else{
+ $("login").style.display="block";
+ $("dashboard").style.display="none";
+ if(user) await signOut(auth);
  }
 });
-</script>
 
+$("logout").onclick=()=>signOut(auth);
+
+$("save").onclick=async()=>{
+ const title=$("title").value.trim();
+ const url=$("url").value.trim();
+ if(!title||!url)return alert("Title aur URL bharein");
+ if(!/^https?:\/\//i.test(url))return alert("Valid http/https URL dalein");
+ try{
+ await addDoc(col,{
+ title,
+ category:$("category").value,
+ url,
+ description:$("description").value.trim(),
+ createdAt:Date.now()
+ });
+ $("title").value="";
+ $("url").value="";
+ $("description").value="";
+ await load();
+ alert("Update published");
+ }catch(e){alert(e.message)}
+};
+
+async function load(){
+ $("list").textContent="Loading...";
+ try{
+ const snap=await getDocs(col);
+ $("list").replaceChildren();
+ snap.forEach(d=>{
+ const data=d.data();
+ const div=document.createElement("div");
+ div.className="item";
+ const heading=document.createElement("b");
+ heading.textContent=data.title||"Untitled";
+ div.append(heading,document.createElement("br"));
+ const link=document.createElement("a");
+ link.href=data.url||"#";
+ link.textContent="Open link";
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ div.append(link,document.createElement("br"));
+
+ const edit=document.createElement("button");
+ edit.textContent="Edit";
+ edit.onclick=async()=>{
+ const title=prompt("Title",data.title);
+ if(title===null)return;
+ const url=prompt("URL",data.url);
+ if(url===null)return;
+ await updateDoc(doc(db,"educationLinks",d.id),{
+ title:title.trim(),url:url.trim()
+ });
+ await load();
+ };
+ const del=document.createElement("button");
+ del.textContent="Delete";
+ del.onclick=async()=>{
+ if(confirm("Delete this update?")){
+ await deleteDoc(doc(db,"educationLinks",d.id));
+ await load();
+ }
+ };
+ div.append(edit,del);
+ $("list").append(div);
+ });
+ }catch(e){$("list").textContent=e.message}
+}
+</script>
 </body>
 </html>
