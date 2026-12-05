@@ -85,8 +85,10 @@ $("loginBtn").onclick=async()=>{
  }catch(e){$("msg").textContent="Login failed: "+e.message}
 };
 
+const ADMIN_UID = "dKY5ZLXJpOelodhL1iGIcm5e4BM2";
+
 onAuthStateChanged(auth, async user => {
-  if (user && user.uid === ADMIN_UID = "dKY5ZLXJpOelodhL1iGIcm5e4BM2";) {
+  if (user && user.uid === ADMIN_UID) {
     $("login").style.display = "none";
     $("dashboard").style.display = "block";
   } else {
