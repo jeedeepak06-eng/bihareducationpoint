@@ -391,41 +391,69 @@ auth.onAuthStateChanged(async user=>{
   await loadLinks();
 });
 
-$("linkForm").addEventListener("submit",async e=>{
+
+$("linkForm").addEventListener("submit", async e => {
   e.preventDefault();
 
-  if(!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID){
+  if (!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) {
     alert("Admin login required.");
     return;
   }
 
   const title = $("title").value.trim();
   const category = $("category").value;
-  const url = safeUrl($("url").value.trim());
-  const description = $("description").value.trim();
+  const imageUrl = $("imageUrl").value.trim();
+  const shortDescription = $("shortDescription").value.trim();
+  const fullArticle = $("fullArticle").value.trim();
+  const importantDates = $("importantDates").value.trim();
+  const eligibility = $("eligibility").value.trim();
+  const applicationFee = $("applicationFee").value.trim();
+  const urlInput = $("url").value.trim();
 
-  if(!url){
-    alert("Please enter a valid http or https URL.");
+  const url = urlInput ? safeUrl(urlInput) : "";
+  const image = imageUrl ? safeUrl(imageUrl) : "";
+
+  if (!title || !category) {
+    alert("Title and Category are required.");
     return;
   }
 
-  try{
+  if (urlInput && !url) {
+    alert("Official link must be a valid HTTP/HTTPS URL.");
+    return;
+  }
+
+  if (imageUrl && !image) {
+    alert("Image URL must be a valid HTTP/HTTPS URL.");
+    return;
+  }
+
+  try {
     await linksRef.add({
       title,
       category,
+      imageUrl: image,
+      shortDescription,
+      description: shortDescription,
+      fullArticle,
+      importantDates,
+      eligibility,
+      applicationFee,
       url,
-      description,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-      createdBy:currentUser.uid
+      postType: "article",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      createdBy: currentUser.uid
     });
 
     e.target.reset();
-    $("formStatus").textContent = "Link published successfully.";
+    $("formStatus").textContent = "Post published successfully!";
     await loadLinks();
-  }catch(error){
+
+  } catch (error) {
     $("formStatus").textContent = "Publish failed: " + error.message;
   }
 });
+  
 
 async function editLink(item){
   if(!isAdmin) return;
