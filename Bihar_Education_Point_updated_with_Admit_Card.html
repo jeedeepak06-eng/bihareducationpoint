@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Education Point</title>
+
+<style>
+:root{--navy:#082b66;--blue:#0757c9;--yellow:#ffd21f;--bg:#f3f7fc;--ink:#17243b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+.ticker{background:#062451;color:#fff;padding:10px 4%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.brand{background:white;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{font-size:42px}
+.logo h1{margin:0;font-size:clamp(24px,4vw,42px);color:var(--navy)}
+.logo h1 span{color:#c21e1e}
+.tag{font-weight:bold;color:#475a7a;margin-top:5px}
+.search{display:flex;gap:6px}
+.search input{padding:12px;border:1px solid #cbd5e1;border-radius:25px;min-width:220px}
+.search button{border:0;background:var(--blue);color:white;border-radius:25px;padding:0 18px;cursor:pointer}
+nav{background:#0846a0;color:#fff;display:flex;gap:4px;padding:8px 3%;overflow-x:auto}
+nav a{white-space:nowrap;text-decoration:none;padding:12px 15px;border-radius:8px;font-weight:bold}
+nav a:first-child,nav a:hover{background:var(--yellow);color:#111}
+.hero{margin:14px auto;max-width:1300px;background:linear-gradient(115deg,#d9efff,#fff 55%,#c5e2ff);border-radius:15px;padding:32px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero h2{font-size:clamp(27px,4vw,48px);margin:0 0 12px;color:var(--navy)}
+.hero p{font-size:18px}
+.pill{display:inline-block;background:var(--yellow);padding:12px 20px;border-radius:30px;font-weight:bold}
+.hero-side{font-size:clamp(25px,4vw,40px);font-weight:bold;color:#0b4b9b;text-align:center}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px auto;max-width:1300px;padding:0 12px}
+.quick a{background:#fff;border:1px solid #d5dfed;border-radius:10px;padding:15px 8px;text-align:center;text-decoration:none;font-weight:bold;box-shadow:0 2px 5px #0001}
+main{max-width:1300px;margin:14px auto;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.panel{background:#fff;border:1px solid #d9e2ef;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #0001}
+.panel h3{margin:0;background:var(--blue);color:white;padding:13px 16px}
+.panel ul{list-style:none;margin:0;padding:8px 16px}
+.panel li{padding:10px 0;border-bottom:1px solid #edf1f7}
+.panel li:last-child{border:0}
+.panel li a{text-decoration:none;color:#174a94}
+.panel li a:hover{text-decoration:underline}
+.admin{background:#fff;padding:18px;border-radius:12px;margin:20px 0;border:1px solid #d9e2ef}
+.admin h2{margin-top:0}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
+button{cursor:pointer}
+.formgrid button,.primary{background:#0757c9;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold}
+.notice{font-size:13px;color:#59677d}
+.delete{background:#fee2e2;color:#991b1b;border:0;padding:6px 9px;border-radius:6px;margin-left:8px}
+.edit{background:#e0edff;color:#0846a0;border:0;padding:6px 9px;border-radius:6px;margin-left:8px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.status{padding:10px;background:#f1f5f9;border-radius:8px;margin:10px 0}
+footer{background:#062451;color:white;padding:22px 4%;margin-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer a{color:#fff}
+.hidden{display:none!important}
+.post-card{padding:12px 0;border-bottom:1px solid #edf1f7}
+.post-thumb{width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin:6px 0 10px;display:block}
+.post-title{font-size:18px;font-weight:bold;color:#174a94;margin:4px 0 8px}
+.post-summary{color:#59677d;line-height:1.55;margin:8px 0}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.read-more,.download-link{display:inline-block;border:0;border-radius:7px;padding:9px 13px;background:#0757c9;color:#fff;text-decoration:none;font-weight:bold}
+.download-link{background:#15803d}
+.post-details{background:#f8fbff;border:1px solid #dbeafe;border-radius:9px;padding:12px;margin-top:10px;line-height:1.6;white-space:normal}
+.post-details p{margin:8px 0}
+.post-meta{margin:8px 0;color:#475569}
+@media(max-width:600px){.brand{justify-content:center;text-align:center}.logo{justify-content:center}.search input{min-width:0;width:65vw}.hero{padding:24px}.ticker{justify-content:center;text-align:center}}
+</style>
+</head>
+
+<body>
+
+<div class="ticker">
+<strong>📢 Bihar Education Point — Education Updates at One Place</strong>
+<span><a href="#admin-login" style="color:white;text-decoration:none;font-weight:bold">🔐 Admin Login</a> | Learn • Grow • Succeed</span>
+</div>
+
+<header class="brand">
+<div class="logo">
+<div class="logo-mark">🎓</div>
+<div><h1>Bihar <span>Education</span> Point</h1><div class="tag">Education Information Portal of Bihar</div></div>
+</div>
+<form class="search" onsubmit="searchLinks(event)">
+<input id="searchBox" placeholder="Search jobs, results, scholarship..." aria-label="Search">
+<button>Search</button>
+</form>
+</header>
+
+<nav>
+<a href="#">🏠 Home</a>
+<a href="#latest">🔔 Latest News</a>
+<a href="#results">🏆 Results</a>
+<a href="#jobs">💼 Jobs</a>
+<a href="#admission">🎓 Admission</a>
+<a href="#scholarship">💰 Scholarship</a>
+<a href="#links">🔗 Important Links</a>
+</nav>
+
+<section class="hero">
+<div><h2>Bihar Education Point</h2><p>All education-related information at one place.</p><span class="pill">Results • Jobs • Admission • Scholarship</span></div>
+<div class="hero-side">Educated Bihar<br><span style="color:#c51f27">Developed Bihar</span> 📚</div>
+</section>
+
+<div class="quick">
+<a href="#latest">🔔<br>Latest Updates</a>
+<a href="#results">🏆<br>Results</a>
+<a href="#jobs">💼<br>Jobs</a>
+<a href="#admission">🎓<br>Admission</a>
+<a href="#scholarship">💰<br>Scholarship</a>
+<a href="#links">🔗<br>Important Links</a>
+</div>
+
+<main>
+<div class="grid">
+<section class="panel" id="latest"><h3>📣 Latest Updates</h3><ul id="latestList"></ul></section>
+<section class="panel" id="results"><h3>🏆 Results</h3><ul id="resultsList"></ul></section>
+<section class="panel" id="admitcard"><h3>🪪 Admit Card</h3><ul id="admitCardList"></ul></section>
+<section class="panel" id="jobs"><h3>💼 Government & Other Jobs</h3><ul id="jobsList"></ul></section>
+<section class="panel" id="admission"><h3>🎓 Admission</h3><ul id="admissionList"></ul></section>
+<section class="panel" id="scholarship"><h3>💰 Scholarship</h3><ul id="scholarshipList"></ul></section>
+<section class="panel" id="links"><h3>🔗 Important Links</h3><ul id="otherList"></ul></section>
+</div>
+
+<!-- Admin Login -->
+<section class="admin" id="admin-login">
+<h2>🔐 Admin Login</h2>
+<p class="notice">Website management is restricted to the authorized administrator.</p>
+
+<form id="loginForm">
+<div class="formgrid">
+<input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin Email">
+<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin Password">
+<button type="submit">Login</button>
+</div>
+</form>
+
+<div id="loginStatus" class="status">You are browsing as a visitor. Read-only access.</div>
+
+<div id="adminArea" class="hidden">
+<h2>👑 Admin Dashboard</h2>
+<p id="adminIdentity"></p>
+<button id="logoutBtn" class="primary" type="button">Logout</button>
+
+<hr>
+
+<h3>📝 Create Education Post</h3>
+
+<form id="linkForm">
+
+  <div class="formgrid">
+
+    <input id="title" required
+      placeholder="Post Title">
+
+    <select id="category" required>
+      <option value="">Select Category</option>
+      <option>Latest Updates</option>
+      <option>Results</option>
+      <option>Admit Card</option>
+      <option>Jobs</option>
+      <option>Admission</option>
+      <option>Scholarship</option>
+      <option>Important Links</option>
+    </select>
+
+    <input id="imageUrl" type="url"
+      placeholder="Thumbnail Image URL">
+
+    <input id="shortDescription"
+      maxlength="300"
+      placeholder="Short Description">
+
+    <textarea id="fullArticle" rows="8"
+      placeholder="Full Post Information"></textarea>
+
+    <input id="importantDates"
+      placeholder="Important Dates">
+
+    <input id="eligibility"
+      placeholder="Eligibility">
+
+    <input id="applicationFee"
+      placeholder="Application Fee">
+
+    <input id="url" type="url"
+      placeholder="Official Apply Link">
+
+    <button type="submit">Publish Post</button>
+
+  </div>
+
+</form>
+  
+<p id="formStatus" class="notice"></p>
+<h3>Manage Published Links</h3>
+<div id="manageLinks"></div>
+</div>
+</section>
+</main>
+
+<footer>
+<div><strong>© <span id="year"></span> Bihar Education Point</strong><br>Designed with ❤️ for students</div>
+<div>Privacy Policy | Disclaimer | Contact</div>
+<div>Education is the key to success.</div>
+</footer>
+
+<!-- Firebase SDK compat -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA1XKEWFjbigpJalICXexNuMiLuvSD5O9s",
+  authDomain: "bihar-education-point-48a3f.firebaseapp.com",
+  projectId: "bihar-education-point-48a3f",
+  storageBucket: "bihar-education-point-48a3f.firebasestorage.app",
+  messagingSenderId: "515646929011",
+  appId: "1:515646929011:web:07a42b7a924357567ed206",
+  measurementId: "G-RJSF2F46JT"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+const linksRef = db.collection("educationLinks");
+
+const ADMIN_UID = "oAIZsD42GPVDT9T41UHaAmvBCtF3";
+
+let currentUser = null;
+let isAdmin = false;
+let links = [];
+
+const categoryMap = {
+  "Latest Updates":"latestList",
+  "Results":"resultsList",
+  "Jobs":"jobsList",
+  "Admission":"admissionList",
+  "Scholarship":"scholarshipList",
+  "Important Links":"otherList"
+};
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+function safeUrl(value){
+  try{
+    const u = new URL(value);
+    if(u.protocol === "https:" || u.protocol === "http:"){
+      return u.href;
+    }
+  }catch(e){}
+  return null;
+}
+
+function clearLists(){
+  Object.values(categoryMap).forEach(id => $(id).replaceChildren());
+}
+
+function makeText(tag, text, className){
+  const el = document.createElement(tag);
+  el.textContent = text || "";
+  if(className) el.className = className;
+  return el;
+}
+
+function render(){
+  clearLists();
+  $("manageLinks").replaceChildren();
+
+  links.forEach(item => {
+    const category = categoryMap[item.category] || "latestList";
+    const ul = $(category);
+    const li = document.createElement("li");
+    li.className = "post-card";
+
+    const valid = safeUrl(item.url);
+    const image = safeUrl(item.imageUrl || "");
+    const isArticle = !!(item.fullArticle || item.shortDescription || item.imageUrl ||
+      item.importantDates || item.eligibility || item.applicationFee);
+
+    if(isArticle){
+      if(image){
+        const img=document.createElement("img");
+        img.className="post-thumb";
+        img.src=image;
+        img.alt=item.title || "Education post thumbnail";
+        img.loading="lazy";
+        img.onerror=()=>img.remove();
+        li.appendChild(img);
+      }
+
+      li.appendChild(makeText("div",item.title || "Education Post","post-title"));
+      const summary=item.shortDescription || item.description || "";
+      if(summary) li.appendChild(makeText("div",summary,"post-summary"));
+
+      const actions=document.createElement("div");
+      actions.className="post-actions";
+      const read=makeText("button","Read More","read-more");
+      read.type="button";
+      read.setAttribute("aria-expanded","false");
+
+      const details=document.createElement("div");
+      details.className="post-details hidden";
+
+      if(item.fullArticle){
+        const article=makeText("div",item.fullArticle);
+        article.style.whiteSpace="pre-wrap";
+        details.appendChild(article);
+      }
+      [["Important Dates",item.importantDates],["Eligibility",item.eligibility],["Application Fee",item.applicationFee]].forEach(([label,value])=>{
+        if(value){
+          const p=document.createElement("p");
+          p.append(makeText("strong",label+": "),document.createTextNode(value));
+          details.appendChild(p);
+        }
+      });
+
+      read.onclick=()=>{
+        const opening=details.classList.contains("hidden");
+        details.classList.toggle("hidden",!opening);
+        read.textContent=opening?"Show Less":"Read More";
+        read.setAttribute("aria-expanded",String(opening));
+      };
+      actions.appendChild(read);
+
+      if(valid){
+        const download=document.createElement("a");
+        download.className="download-link";
+        download.href=valid;
+        download.target="_blank";
+        download.rel="noopener noreferrer";
+        download.textContent="Open / Download PDF";
+        actions.appendChild(download);
+      }
+      li.appendChild(actions);
+      li.appendChild(details);
+    }else{
+      // Backward compatibility for older link-only records.
+      const a=document.createElement("a");
+      a.textContent=(item.title || "Education Link")+" ↗";
+      a.href=valid || "#";
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+      if(!valid) a.removeAttribute("href");
+      li.appendChild(a);
+      if(item.description) li.appendChild(makeText("div",item.description,"notice"));
+    }
+
+    // Admin controls are displayed only to the authorized UID.
+    if(isAdmin && item.id){
+      const controls=document.createElement("div");
+      controls.className="post-actions";
+      const edit=makeText("button","Edit","edit");
+      edit.type="button";
+      edit.onclick=()=>editLink(item);
+      const del=makeText("button","Remove","delete");
+      del.type="button";
+      del.onclick=()=>deleteLink(item);
+      controls.append(edit,del);
+      li.appendChild(controls);
+    }
+
+    ul.appendChild(li);
+
+    if(isAdmin && item.id){
+      const row=document.createElement("div");
+      row.className="status";
+      row.appendChild(makeText("strong",item.title || "Untitled"));
+      row.appendChild(makeText("div",item.category || ""));
+      row.appendChild(makeText("div",item.url || ""));
+      const editBtn=makeText("button","Edit","edit");
+      editBtn.type="button";
+      editBtn.onclick=()=>editLink(item);
+      const deleteBtn=makeText("button","Remove","delete");
+      deleteBtn.type="button";
+      deleteBtn.onclick=()=>deleteLink(item);
+      row.append(editBtn,deleteBtn);
+      $("manageLinks").appendChild(row);
+    }
+  });
+
+  if(links.length===0){
+    Object.values(categoryMap).forEach(id=>{
+      $(id).append(makeText("li","No links published yet."));
+    });
+  }
+}
+
+async function loadLinks(){
+  try{
+    const snapshot = await linksRef.get();
+    links = snapshot.docs.map(doc=>({
+      id:doc.id,
+      ...doc.data()
+    }));
+
+    links.sort((a,b)=>{
+      const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
+      const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
+      return tb-ta;
+    });
+
+    render();
+  }catch(error){
+    console.error(error);
+    $("loginStatus").textContent =
+      "Could not load links. Check Firestore Rules and internet connection.";
+  }
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
+
+  $("loginStatus").textContent = "Signing in...";
+
+  try{
+    const result = await auth.signInWithEmailAndPassword(email,password);
+
+    if(result.user.uid !== ADMIN_UID){
+      await auth.signOut();
+      $("loginStatus").textContent =
+        "Access denied. This account is not the authorized Admin.";
+      return;
+    }
+
+    $("adminPassword").value = "";
+  }catch(error){
+    $("loginStatus").textContent =
+      "Login failed: " + error.message;
+  }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  await auth.signOut();
+});
+
+auth.onAuthStateChanged(async user=>{
+  currentUser = user;
+  isAdmin = !!user && user.uid === ADMIN_UID;
+
+  $("adminArea").classList.toggle("hidden",!isAdmin);
+  $("loginForm").classList.toggle("hidden",isAdmin);
+
+  if(isAdmin){
+    $("loginStatus").textContent = "Admin authenticated successfully.";
+    $("adminIdentity").textContent = "Signed in as: " + (user.email || "Admin");
+  }else if(user){
+    $("loginStatus").textContent = "Unauthorized account. Management disabled.";
+    await auth.signOut();
+  }else{
+    $("loginStatus").textContent = "Visitor mode: read-only access.";
+  }
+
+  await loadLinks();
+});
+
+
+$("linkForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) {
+    alert("Admin login required.");
+    return;
+  }
+
+  const title = $("title").value.trim();
+  const category = $("category").value;
+  const imageUrl = $("imageUrl").value.trim();
+  const shortDescription = $("shortDescription").value.trim();
+  const fullArticle = $("fullArticle").value.trim();
+  const importantDates = $("importantDates").value.trim();
+  const eligibility = $("eligibility").value.trim();
+  const applicationFee = $("applicationFee").value.trim();
+  const urlInput = $("url").value.trim();
+
+  const url = urlInput ? safeUrl(urlInput) : "";
+  const image = imageUrl ? safeUrl(imageUrl) : "";
+
+  if (!title || !category) {
+    alert("Title and Category are required.");
+    return;
+  }
+
+  if (urlInput && !url) {
+    alert("Official link must be a valid HTTP/HTTPS URL.");
+    return;
+  }
+
+  if (imageUrl && !image) {
+    alert("Image URL must be a valid HTTP/HTTPS URL.");
+    return;
+  }
+
+  try {
+    await linksRef.add({
+      title,
+      category,
+      imageUrl: image,
+      shortDescription,
+      description: shortDescription,
+      fullArticle,
+      importantDates,
+      eligibility,
+      applicationFee,
+      url,
+      postType: "article",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      createdBy: currentUser.uid
+    });
+
+    e.target.reset();
+    $("formStatus").textContent = "Post published successfully!";
+    await loadLinks();
+
+  } catch (error) {
+    $("formStatus").textContent = "Publish failed: " + error.message;
+  }
+});
+  
+
+async function editLink(item){
+  if(!isAdmin) return;
+
+  const title = prompt("Edit title:",item.title || "");
+  if(title === null) return;
+
+  const urlInput = prompt("Edit URL:",item.url || "");
+  if(urlInput === null) return;
+
+  const url = safeUrl(urlInput.trim());
+  if(!url){
+    alert("Invalid URL. Use http:// or https://");
+    return;
+  }
+
+  const description = prompt("Edit description:",item.description || "");
+  if(description === null) return;
+
+  const category = prompt(
+    "Category: Latest Updates, Results, Jobs, Admission, Scholarship, Important Links",
+    item.category || "Latest Updates"
+  );
+  if(category === null) return;
+
+  const allowed = Object.keys(categoryMap);
+  if(!allowed.includes(category.trim())){
+    alert("Category name does not match. Update cancelled.");
+    return;
+  }
+
+  try{
+    await linksRef.doc(item.id).update({
+      title:title.trim(),
+      url,
+      description:description.trim(),
+      category:category.trim(),
+      updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+      updatedBy:currentUser.uid
+    });
+    await loadLinks();
+  }catch(error){
+    alert("Update failed: " + error.message);
+  }
+}
+
+async function deleteLink(item){
+  if(!isAdmin) return;
+  if(!confirm("Remove this link: " + item.title + "?")) return;
+
+  try{
+    await linksRef.doc(item.id).delete();
+    await loadLinks();
+  }catch(error){
+    alert("Delete failed: " + error.message);
+  }
+}
+
+function searchLinks(e){
+  e.preventDefault();
+  const q = $("searchBox").value.toLowerCase().trim();
+
+  document.querySelectorAll(".panel li").forEach(li=>{
+    li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
