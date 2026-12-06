@@ -133,22 +133,54 @@ footer a{color:#fff}
 <hr>
 
 <h3>➕ Add / Update Education Link</h3>
+
+<h3>📝 Create Education Post</h3>
+
 <form id="linkForm">
-<div class="formgrid">
-<input id="title" required maxlength="200" placeholder="Link Title">
-<select id="category">
-<option>Latest Updates</option>
-<option>Results</option>
-<option>Jobs</option>
-<option>Admission</option>
-<option>Scholarship</option>
-<option>Important Links</option>
-</select>
-<input id="url" type="url" required placeholder="https://official-website.gov.in">
-<input id="description" maxlength="500" placeholder="Short description">
-<button type="submit">Publish Link</button>
-</div>
+
+  <div class="formgrid">
+
+    <input id="title" required
+      placeholder="Post Title">
+
+    <select id="category" required>
+      <option value="">Select Category</option>
+      <option>Latest Updates</option>
+      <option>Results</option>
+      <option>Jobs</option>
+      <option>Admission</option>
+      <option>Scholarship</option>
+      <option>Important Links</option>
+    </select>
+
+    <input id="imageUrl" type="url"
+      placeholder="Thumbnail Image URL">
+
+    <input id="shortDescription"
+      maxlength="300"
+      placeholder="Short Description">
+
+    <textarea id="fullArticle" rows="8"
+      placeholder="Full Post Information"></textarea>
+
+    <input id="importantDates"
+      placeholder="Important Dates">
+
+    <input id="eligibility"
+      placeholder="Eligibility">
+
+    <input id="applicationFee"
+      placeholder="Application Fee">
+
+    <input id="url" type="url"
+      placeholder="Official Apply Link">
+
+    <button type="submit">Publish Post</button>
+
+  </div>
+
 </form>
+  
 <p id="formStatus" class="notice"></p>
 <h3>Manage Published Links</h3>
 <div id="manageLinks"></div>
