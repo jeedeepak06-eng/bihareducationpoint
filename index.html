@@ -65,6 +65,24 @@ footer a{color:#fff}
 .post-action.secondary{background:#0b7550}
 .hidden{display:none!important}
 @media(max-width:600px){.brand{justify-content:center;text-align:center}.logo{justify-content:center}.search input{min-width:0;width:65vw}.hero{padding:24px}.ticker{justify-content:center;text-align:center}}
+
+.article-view{max-width:980px;margin:22px auto;padding:0 12px}
+.article-shell{background:#fff;border:1px solid #d9e2ef;border-radius:16px;overflow:hidden;box-shadow:0 5px 22px #0b2b5512}
+.article-hero{padding:22px}
+.article-hero h1{color:var(--navy);font-size:clamp(24px,4vw,36px);line-height:1.25;margin:0 0 12px}
+.article-meta{display:flex;gap:16px;flex-wrap:wrap;color:#64748b;font-size:14px;margin:12px 0}
+.article-cover{display:block;width:100%;max-height:430px;object-fit:cover;background:#e8eef7}
+.article-content{padding:22px;line-height:1.8;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:0 22px 22px}
+.info-box{background:#f3f7fc;border:1px solid #dce6f3;border-radius:10px;padding:14px}
+.info-box strong{display:block;color:#52627a;font-size:13px;margin-bottom:5px}
+.info-box span{font-weight:600;color:#17243b;white-space:pre-wrap}
+.article-links{margin:0 22px 22px;padding:18px;background:#f2f7ff;border:1px solid #d7e5fa;border-radius:12px}
+.article-links h2{margin:0 0 12px;color:var(--navy);font-size:21px}
+.article-links .post-actions{margin:0}
+.back-link{display:inline-block;margin:0 22px 22px;color:#0757c9;font-weight:bold;text-decoration:none}
+.article-read{display:inline-block;background:#0757c9;color:#fff!important;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold}
+
 </style>
 </head>
 
@@ -271,70 +289,153 @@ function makeText(tag, text, className){
   return el;
 }
 
+function formatPostDate(item){
+  const value = item.createdAt;
+  let date = null;
+  if(value && typeof value.toDate === "function") date = value.toDate();
+  else if(value && typeof value.seconds === "number") date = new Date(value.seconds * 1000);
+  else if(value) date = new Date(value);
+  if(!date || Number.isNaN(date.getTime())) return "Date not available";
+  return date.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+}
+
+function renderArticle(item){
+  $("homeGrid").classList.add("hidden");
+  $("articleView").classList.remove("hidden");
+  $("articleView").replaceChildren();
+
+  const shell=document.createElement("article");
+  shell.className="article-shell";
+
+  const hero=document.createElement("div");
+  hero.className="article-hero";
+  hero.appendChild(makeText("h1",item.title || "Education Article"));
+  const meta=document.createElement("div");
+  meta.className="article-meta";
+  meta.appendChild(makeText("span","📅 Published: "+formatPostDate(item)));
+  meta.appendChild(makeText("span","📚 "+(item.category || "Education Update")));
+  hero.appendChild(meta);
+  shell.appendChild(hero);
+
+  const imageUrl=safeUrl(item.imageUrl);
+  if(imageUrl){
+    const img=document.createElement("img");
+    img.className="article-cover";
+    img.src=imageUrl;
+    img.alt=item.title || "Article thumbnail";
+    img.loading="eager";
+    img.onerror=()=>img.remove();
+    shell.appendChild(img);
+  }
+
+  const articleText=item.fullArticle || item.article || item.description || item.shortDescription || "Full article details have not been added yet.";
+  const content=document.createElement("div");
+  content.className="article-content";
+  content.textContent=articleText;
+  shell.appendChild(content);
+
+  const info=[
+    ["Important Dates",item.importantDates],
+    ["Eligibility",item.eligibility],
+    ["Application Fee",item.applicationFee]
+  ].filter(([,value])=>value);
+  if(info.length){
+    const grid=document.createElement("div");
+    grid.className="info-grid";
+    info.forEach(([label,value])=>{
+      const box=document.createElement("div");
+      box.className="info-box";
+      box.appendChild(makeText("strong",label));
+      box.appendChild(makeText("span",value));
+      grid.appendChild(box);
+    });
+    shell.appendChild(grid);
+  }
+
+  const valid=safeUrl(item.url);
+  if(valid){
+    const links=document.createElement("section");
+    links.className="article-links";
+    links.appendChild(makeText("h2","🔗 Important Links"));
+    const actions=document.createElement("div");
+    actions.className="post-actions";
+    const official=document.createElement("a");
+    official.href=valid;
+    official.target="_blank";
+    official.rel="noopener noreferrer";
+    official.className="post-action";
+    official.textContent=item.urlLabel || "🌐 Official Apply / Information Link";
+    actions.appendChild(official);
+    links.appendChild(actions);
+    shell.appendChild(links);
+  }
+
+  const back=document.createElement("a");
+  back.className="back-link";
+  back.href=window.location.pathname;
+  back.textContent="← Back to Homepage";
+  shell.appendChild(back);
+  $("articleView").appendChild(shell);
+}
+
 function render(){
   clearLists();
   $("manageLinks").replaceChildren();
 
-  links.forEach(item => {
-    const category = categoryMap[item.category] || "latestList";
-    const ul = $(category);
-    const li = document.createElement("li");
-    const card = document.createElement("article");
-    card.className = "post-card";
+  const articleId=new URLSearchParams(window.location.search).get("article");
+  if(articleId){
+    const selected=links.find(item=>item.id===articleId);
+    if(selected) renderArticle(selected);
+    else{
+      $("homeGrid").classList.add("hidden");
+      $("articleView").classList.remove("hidden");
+      $("articleView").replaceChildren(makeText("div","Article not found. It may have been removed.","status"));
+      const back=document.createElement("a");
+      back.href=window.location.pathname;
+      back.className="back-link";
+      back.textContent="← Back to Homepage";
+      $("articleView").appendChild(back);
+    }
+  }else{
+    $("articleView").classList.add("hidden");
+    $("homeGrid").classList.remove("hidden");
+  }
 
-    const imageUrl = safeUrl(item.imageUrl);
+  links.forEach(item=>{
+    const category=categoryMap[item.category] || "latestList";
+    const ul=$(category);
+    const li=document.createElement("li");
+    const card=document.createElement("article");
+    card.className="post-card";
+
+    const imageUrl=safeUrl(item.imageUrl);
     if(imageUrl){
-      const img = document.createElement("img");
-      img.className = "post-thumb";
-      img.src = imageUrl;
-      img.alt = item.title || "Education post image";
-      img.loading = "lazy";
-      img.onerror = () => img.remove();
+      const img=document.createElement("img");
+      img.className="post-thumb";
+      img.src=imageUrl;
+      img.alt=item.title || "Education post image";
+      img.loading="lazy";
+      img.onerror=()=>img.remove();
       card.appendChild(img);
     }
 
-    const heading = makeText("strong", item.title || "Education Post");
-    heading.style.fontSize = "18px";
-    card.appendChild(heading);
+    const headingLink=document.createElement("a");
+    headingLink.href=window.location.pathname+"?article="+encodeURIComponent(item.id);
+    headingLink.style.cssText="font-size:18px;font-weight:bold;color:#0846a0;text-decoration:none";
+    headingLink.textContent=item.title || "Education Post";
+    card.appendChild(headingLink);
 
-    const summary = item.shortDescription || item.description || "";
-    if(summary) card.appendChild(makeText("div", summary, "post-summary"));
+    const date=makeText("div","📅 "+formatPostDate(item),"notice");
+    card.appendChild(date);
 
-    // Expand article inside the website; clicking the post does not redirect away.
-    const details = document.createElement("details");
-    const summaryEl = makeText("summary", "📖 Read Full Article / View Details", "article-toggle");
-    details.appendChild(summaryEl);
+    const summary=item.shortDescription || item.description || "";
+    if(summary) card.appendChild(makeText("div",summary,"post-summary"));
 
-    const body = document.createElement("div");
-    body.className = "article-body";
-    const articleText = item.fullArticle || item.article || item.description || item.shortDescription || "Full article details have not been added yet.";
-    body.appendChild(makeText("div", articleText, "article-field"));
-
-    [["Important Dates",item.importantDates],["Eligibility",item.eligibility],["Application Fee",item.applicationFee]].forEach(([label,value])=>{
-      if(value) {
-        const field=document.createElement("div");
-        field.className="article-field";
-        const strong=makeText("strong",label+": ");
-        field.append(strong,document.createTextNode(value));
-        body.appendChild(field);
-      }
-    });
-
-    const valid = safeUrl(item.url);
-    if(valid){
-      const actions=document.createElement("div");
-      actions.className="post-actions";
-      const official=document.createElement("a");
-      official.href=valid;
-      official.target="_blank";
-      official.rel="noopener noreferrer";
-      official.className="post-action";
-      official.textContent=item.urlLabel || (item.postType==="pdf" ? "⬇ Download PDF" : "🌐 Official Apply / Download Link");
-      actions.appendChild(official);
-      body.appendChild(actions);
-    }
-    details.appendChild(body);
-    card.appendChild(details);
+    const read=document.createElement("a");
+    read.className="article-read";
+    read.href=window.location.pathname+"?article="+encodeURIComponent(item.id);
+    read.textContent="📖 Read Full Article";
+    card.appendChild(read);
 
     if(isAdmin && item.id){
       const adminActions=document.createElement("div");
@@ -411,165 +512,4 @@ $("loginForm").addEventListener("submit",async e=>{
     }
 
     $("adminPassword").value = "";
-  }catch(error){
-    $("loginStatus").textContent =
-      "Login failed: " + error.message;
-  }
-});
-
-$("logoutBtn").addEventListener("click",async()=>{
-  await auth.signOut();
-});
-
-auth.onAuthStateChanged(async user=>{
-  currentUser = user;
-  isAdmin = !!user && user.uid === ADMIN_UID;
-
-  $("adminArea").classList.toggle("hidden",!isAdmin);
-  $("loginForm").classList.toggle("hidden",isAdmin);
-
-  if(isAdmin){
-    $("loginStatus").textContent = "Admin authenticated successfully.";
-    $("adminIdentity").textContent = "Signed in as: " + (user.email || "Admin");
-  }else if(user){
-    $("loginStatus").textContent = "Unauthorized account. Management disabled.";
-    await auth.signOut();
-  }else{
-    $("loginStatus").textContent = "Visitor mode: read-only access.";
-  }
-
-  await loadLinks();
-});
-
-
-$("linkForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  if (!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) {
-    alert("Admin login required.");
-    return;
-  }
-
-  const title = $("title").value.trim();
-  const category = $("category").value;
-  const imageUrl = $("imageUrl").value.trim();
-  const shortDescription = $("shortDescription").value.trim();
-  const fullArticle = $("fullArticle").value.trim();
-  const importantDates = $("importantDates").value.trim();
-  const eligibility = $("eligibility").value.trim();
-  const applicationFee = $("applicationFee").value.trim();
-  const urlInput = $("url").value.trim();
-
-  const url = urlInput ? safeUrl(urlInput) : "";
-  const image = imageUrl ? safeUrl(imageUrl) : "";
-
-  if (!title || !category) {
-    alert("Title and Category are required.");
-    return;
-  }
-
-  if (urlInput && !url) {
-    alert("Official link must be a valid HTTP/HTTPS URL.");
-    return;
-  }
-
-  if (imageUrl && !image) {
-    alert("Image URL must be a valid HTTP/HTTPS URL.");
-    return;
-  }
-
-  try {
-    await linksRef.add({
-      title,
-      category,
-      imageUrl: image,
-      shortDescription,
-      description: shortDescription,
-      fullArticle,
-      importantDates,
-      eligibility,
-      applicationFee,
-      url,
-      postType: "article",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-      createdBy: currentUser.uid
-    });
-
-    e.target.reset();
-    $("formStatus").textContent = "Post published successfully!";
-    await loadLinks();
-
-  } catch (error) {
-    $("formStatus").textContent = "Publish failed: " + error.message;
-  }
-});
-  
-
-async function editLink(item){
-  if(!isAdmin) return;
-
-  const title = prompt("Edit title:",item.title || "");
-  if(title === null) return;
-
-  const urlInput = prompt("Edit URL:",item.url || "");
-  if(urlInput === null) return;
-
-  const url = safeUrl(urlInput.trim());
-  if(!url){
-    alert("Invalid URL. Use http:// or https://");
-    return;
-  }
-
-  const description = prompt("Edit description:",item.description || "");
-  if(description === null) return;
-
-  const category = prompt(
-    "Category: Latest Updates, Results, Jobs, Admission, Scholarship, Important Links",
-    item.category || "Latest Updates"
-  );
-  if(category === null) return;
-
-  const allowed = Object.keys(categoryMap);
-  if(!allowed.includes(category.trim())){
-    alert("Category name does not match. Update cancelled.");
-    return;
-  }
-
-  try{
-    await linksRef.doc(item.id).update({
-      title:title.trim(),
-      url,
-      description:description.trim(),
-      category:category.trim(),
-      updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
-      updatedBy:currentUser.uid
-    });
-    await loadLinks();
-  }catch(error){
-    alert("Update failed: " + error.message);
-  }
-}
-
-async function deleteLink(item){
-  if(!isAdmin) return;
-  if(!confirm("Remove this link: " + item.title + "?")) return;
-
-  try{
-    await linksRef.doc(item.id).delete();
-    await loadLinks();
-  }catch(error){
-    alert("Delete failed: " + error.message);
-  }
-}
-
-function searchLinks(e){
-  e.preventDefault();
-  const q = $("searchBox").value.toLowerCase().trim();
-
-  document.querySelectorAll(".panel li").forEach(li=>{
-    li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
-  });
-}
-</script>
-</body>
-</html>
+  }catch(
