@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -6,170 +5,133 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bihar Education Point Admin</title>
 <style>
-body{font-family:Arial;background:#eef3f9;margin:0;padding:20px}
-.box{max-width:650px;margin:auto;background:white;padding:20px;border-radius:12px}
-input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
-button{background:#0757c9;color:white;border:0;border-radius:7px}
-.item{padding:12px;border:1px solid #ddd;margin:10px 0;border-radius:8px}
+:root{--blue:#0757c9;--navy:#082b66;--bg:#eef3f9}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;padding:16px;color:#17243b}
+.box{max-width:850px;margin:20px auto;background:#fff;padding:22px;border-radius:14px;box-shadow:0 4px 18px #0001}
+h1,h2,h3{color:var(--navy)} input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+button{background:var(--blue);color:white;border:0;font-weight:bold;cursor:pointer}
+.secondary{background:#475569}.danger{background:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.item{padding:14px;border:1px solid #dbe3ee;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}
+.item button{width:auto;min-width:100px;margin-right:8px}
+.notice{background:#f1f5f9;padding:10px;border-radius:8px}
 #dashboard{display:none}
 </style>
 </head>
 <body>
 <div class="box">
-<h2>🎓 Bihar Education Point Admin</h2>
-
+<h1>🎓 Bihar Education Point Admin</h1>
 <div id="login">
 <h3>Admin Login</h3>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
-<p id="msg"></p>
+<input id="email" type="email" autocomplete="username" placeholder="Admin Email" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+<button id="loginBtn">Login</button><p id="msg" role="status"></p>
 </div>
-
 <div id="dashboard">
-<h3>Publish Education Update</h3>
-<input id="title" placeholder="Update Title">
-<select id="category">
-<option>Latest Updates</option>
-<option>Results</option>
-<option>Jobs</option>
-<option>Admission</option>
-<option>Scholarship</option>
-<option>Important Links</option>
+<p class="notice">Admin dashboard — published posts are visible on the public website. Do not share your admin password.</p>
+<h2>📝 Create Education Post</h2>
+<form id="postForm">
+<div class="grid">
+<input id="title" required placeholder="Post Title">
+<select id="category" required>
+<option value="">Select Category</option><option>Latest Updates</option><option>Results</option><option>Jobs</option><option>Admission</option><option>Admit Card</option><option>Scholarship</option><option>Important Links</option>
 </select>
-<input id="url" type="url" placeholder="Official URL">
-<input id="description" placeholder="Description">
-<button id="save">Publish Update</button>
-<button id="logout">Logout</button>
-<h3>Published Updates</h3>
-<div id="list"></div>
+<input id="imageUrl" type="url" placeholder="Thumbnail Image URL (optional)">
+<input id="shortDescription" maxlength="300" placeholder="Short Description (max 300 characters)">
+<input id="importantDates" placeholder="Important Dates">
+<input id="eligibility" placeholder="Eligibility">
+<input id="applicationFee" placeholder="Application Fee">
+<input id="url" type="url" placeholder="Official Apply / PDF URL (optional)">
+</div>
+<textarea id="fullArticle" rows="9" placeholder="Full Article / Complete Information"></textarea>
+<button id="publish" type="submit">Publish Post</button>
+</form>
+<p id="formStatus" role="status"></p>
+<div class="grid"><button id="refresh" type="button" class="secondary">Refresh Posts</button><button id="logout" type="button" class="secondary">Logout</button></div>
+<h2>Published Posts</h2><div id="list">Login to load posts.</div>
 </div>
 </div>
-
 <script type="module">
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,getDocs,deleteDoc,doc,updateDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-import {
-getAuth,signInWithEmailAndPassword,
-onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-
-import {
-getFirestore,collection,addDoc,getDocs,
-deleteDoc,doc,updateDoc
-} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyA1XKEWFjbigpJalICXexNuMiLuvSD5O9s",
-  authDomain: "bihar-education-point-48a3f.firebaseapp.com",
-  projectId: "bihar-education-point-48a3f",
-  storageBucket: "bihar-education-point-48a3f.firebasestorage.app",
-  messagingSenderId: "515646929011",
-  appId: "1:515646929011:web:07a42b7a924357567ed206",
-  measurementId: "G-RJSF2F46JT"
+const firebaseConfig={
+ apiKey:"AIzaSyA1XKEWFjbigpJalICXexNuMiLuvSD5O9s",
+ authDomain:"bihar-education-point-48a3f.firebaseapp.com",
+ projectId:"bihar-education-point-48a3f",
+ storageBucket:"bihar-education-point-48a3f.firebasestorage.app",
+ messagingSenderId:"515646929011",
+ appId:"1:515646929011:web:07a42b7a924357567ed206",
+ measurementId:"G-RJSF2F46JT"
 };
-
-const ADMIN_UID="dKY5ZLXJpOelodhL1iGIcm5e4BM2";
-
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
-const col=collection(db,"educationLinks");
-
+// Must match the authorized admin UID used by index.html and Firestore Rules.
+const ADMIN_UID="oAIZsD42GPVDT9T41UHaAmvBCtF3";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),col=collection(db,"educationLinks");
 const $=id=>document.getElementById(id);
-
-$("loginBtn").onclick=async()=>{
- try{
- await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
- }catch(e){$("msg").textContent="Login failed: "+e.message}
-};
-
-const ADMIN_UID = "dKY5ZLXJpOelodhL1iGIcm5e4BM2";
-
-onAuthStateChanged(auth, async user => {
-  if (user && user.uid === ADMIN_UID) {
-    $("login").style.display = "none";
-    $("dashboard").style.display = "block";
-  } else {
-    $("login").style.display = "block";
-    $("dashboard").style.display = "none";
-  }
+let adminUser=null;
+function validHttp(v){if(!v)return "";try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
+$("loginBtn").addEventListener("click",async()=>{
+ $("msg").textContent="Signing in…";
+ try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
+ catch(e){$("msg").textContent="Login failed: "+e.message}
 });
- await load();
- }else{
- $("login").style.display="block";
- $("dashboard").style.display="none";
- if(user) await signOut(auth);
- }
+onAuthStateChanged(auth,async user=>{
+ if(user&&user.uid===ADMIN_UID){adminUser=user;$("login").style.display="none";$("dashboard").style.display="block";$("msg").textContent="";await load()}
+ else{adminUser=null;$("login").style.display="block";$("dashboard").style.display="none";if(user){$("msg").textContent="Unauthorized account. Access denied.";await signOut(auth)}}
 });
-
 $("logout").onclick=()=>signOut(auth);
-
-$("save").onclick=async()=>{
- const title=$("title").value.trim();
- const url=$("url").value.trim();
- if(!title||!url)return alert("Title aur URL bharein");
- if(!/^https?:\/\//i.test(url))return alert("Valid http/https URL dalein");
+$("refresh").onclick=load;
+$("postForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!adminUser||adminUser.uid!==ADMIN_UID){alert("Authorized admin login required.");return}
+ const title=$("title").value.trim(),category=$("category").value;
+ const imageRaw=$("imageUrl").value.trim(),urlRaw=$("url").value.trim();
+ const imageUrl=imageRaw?validHttp(imageRaw):"",url=urlRaw?validHttp(urlRaw):"";
+ if(!title||!category){alert("Title and category are required.");return}
+ if(imageRaw&&!imageUrl){alert("Thumbnail URL must be http/https.");return}
+ if(urlRaw&&!url){alert("Official URL must be http/https.");return}
+ $("publish").disabled=true;$("formStatus").textContent="Publishing…";
  try{
- await addDoc(col,{
- title,
- category:$("category").value,
- url,
- description:$("description").value.trim(),
- createdAt:Date.now()
- });
- $("title").value="";
- $("url").value="";
- $("description").value="";
- await load();
- alert("Update published");
- }catch(e){alert(e.message)}
-};
-
+  await addDoc(col,{title,category,imageUrl,shortDescription:$("shortDescription").value.trim(),description:$("shortDescription").value.trim(),fullArticle:$("fullArticle").value.trim(),importantDates:$("importantDates").value.trim(),eligibility:$("eligibility").value.trim(),applicationFee:$("applicationFee").value.trim(),url,postType:"article",createdAt:serverTimestamp(),createdBy:adminUser.uid});
+  e.target.reset();$("formStatus").textContent="Post published successfully.";await load();
+ }catch(err){$("formStatus").textContent="Publish failed: "+err.message}
+ finally{$("publish").disabled=false}
+});
 async function load(){
- $("list").textContent="Loading...";
+ if(!adminUser||adminUser.uid!==ADMIN_UID)return;
+ $("list").textContent="Loading…";
  try{
- const snap=await getDocs(col);
- $("list").replaceChildren();
- snap.forEach(d=>{
- const data=d.data();
- const div=document.createElement("div");
- div.className="item";
- const heading=document.createElement("b");
- heading.textContent=data.title||"Untitled";
- div.append(heading,document.createElement("br"));
- const link=document.createElement("a");
- link.href=data.url||"#";
- link.textContent="Open link";
- link.target="_blank";
- link.rel="noopener noreferrer";
- div.append(link,document.createElement("br"));
-
- const edit=document.createElement("button");
- edit.textContent="Edit";
- edit.onclick=async()=>{
- const title=prompt("Title",data.title);
- if(title===null)return;
- const url=prompt("URL",data.url);
- if(url===null)return;
- await updateDoc(doc(db,"educationLinks",d.id),{
- title:title.trim(),url:url.trim()
- });
- await load();
- };
- const del=document.createElement("button");
- del.textContent="Delete";
- del.onclick=async()=>{
- if(confirm("Delete this update?")){
- await deleteDoc(doc(db,"educationLinks",d.id));
- await load();
- }
- };
- div.append(edit,del);
- $("list").append(div);
- });
- }catch(e){$("list").textContent=e.message}
+  const snap=await getDocs(col);const docs=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const ta=a.createdAt?.toMillis?.()??0,tb=b.createdAt?.toMillis?.()??0;return tb-ta});
+  $("list").replaceChildren();
+  if(!docs.length){$("list").textContent="No posts published yet.";return}
+  for(const item of docs){
+   const div=document.createElement("div");div.className="item";
+   const strong=document.createElement("strong");strong.textContent=item.title||"Untitled";
+   const meta=document.createElement("p");meta.textContent=(item.category||"Uncategorized")+" · "+(item.shortDescription||item.description||"");
+   div.append(strong,meta);
+   const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editPost(item);
+   const del=document.createElement("button");del.textContent="Delete";del.className="danger";del.onclick=async()=>{if(confirm("Delete this post permanently?")){try{await deleteDoc(doc(db,"educationLinks",item.id));await load()}catch(err){alert("Delete failed: "+err.message)}}};
+   div.append(edit,del);$("list").append(div)
+  }
+ }catch(err){$("list").textContent="Could not load posts: "+err.message}
+}
+async function editPost(item){
+ if(!adminUser||adminUser.uid!==ADMIN_UID)return;
+ const title=prompt("Post title",item.title||"");if(title===null)return;
+ const category=prompt("Category (Latest Updates, Results, Jobs, Admission, Admit Card, Scholarship, Important Links)",item.category||"Latest Updates");if(category===null)return;
+ const shortDescription=prompt("Short description",item.shortDescription||item.description||"");if(shortDescription===null)return;
+ const fullArticle=prompt("Full article text",item.fullArticle||"");if(fullArticle===null)return;
+ const importantDates=prompt("Important dates",item.importantDates||"");if(importantDates===null)return;
+ const eligibility=prompt("Eligibility",item.eligibility||"");if(eligibility===null)return;
+ const applicationFee=prompt("Application fee",item.applicationFee||"");if(applicationFee===null)return;
+ const imageRaw=prompt("Thumbnail image URL (blank if none)",item.imageUrl||"");if(imageRaw===null)return;
+ const urlRaw=prompt("Official URL (blank if none)",item.url||"");if(urlRaw===null)return;
+ const imageUrl=imageRaw.trim()?validHttp(imageRaw.trim()):"",url=urlRaw.trim()?validHttp(urlRaw.trim()):"";
+ if(!["Latest Updates","Results","Jobs","Admission","Admit Card","Scholarship","Important Links"].includes(category.trim())){alert("Invalid category.");return}
+ if(imageRaw.trim()&&!imageUrl||urlRaw.trim()&&!url){alert("URL must be http/https.");return}
+ try{await updateDoc(doc(db,"educationLinks",item.id),{title:title.trim(),category:category.trim(),shortDescription:shortDescription.trim(),description:shortDescription.trim(),fullArticle:fullArticle.trim(),importantDates:importantDates.trim(),eligibility:eligibility.trim(),applicationFee:applicationFee.trim(),imageUrl,url,updatedAt:serverTimestamp(),updatedBy:adminUser.uid});await load()}
+ catch(err){alert("Update failed: "+err.message)}
 }
 </script>
 </body>
