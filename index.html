@@ -53,6 +53,16 @@ button{cursor:pointer}
 .status{padding:10px;background:#f1f5f9;border-radius:8px;margin:10px 0}
 footer{background:#062451;color:white;padding:22px 4%;margin-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 footer a{color:#fff}
+
+.post-card{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #e1e8f2;border-radius:10px;background:#fff}
+.post-thumb{width:100%;max-height:220px;object-fit:cover;border-radius:8px}
+.post-summary{color:#52627a;white-space:pre-wrap}
+.article-toggle{font-weight:bold;color:#0846a0;cursor:pointer;padding:8px 0}
+.article-body{white-space:pre-wrap;line-height:1.6;padding:10px;background:#f7faff;border-radius:8px;margin-top:8px}
+.article-field{margin:8px 0;white-space:pre-wrap}
+.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.post-action{display:inline-block;background:#0757c9;color:white!important;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold}
+.post-action.secondary{background:#0b7550}
 .hidden{display:none!important}
 @media(max-width:600px){.brand{justify-content:center;text-align:center}.logo{justify-content:center}.search input{min-width:0;width:65vw}.hero{padding:24px}.ticker{justify-content:center;text-align:center}}
 </style>
@@ -80,6 +90,7 @@ footer a{color:#fff}
 <a href="#">🏠 Home</a>
 <a href="#latest">🔔 Latest News</a>
 <a href="#results">🏆 Results</a>
+<a href="#admitcard">🪪 Admit Card</a>
 <a href="#jobs">💼 Jobs</a>
 <a href="#admission">🎓 Admission</a>
 <a href="#scholarship">💰 Scholarship</a>
@@ -94,6 +105,7 @@ footer a{color:#fff}
 <div class="quick">
 <a href="#latest">🔔<br>Latest Updates</a>
 <a href="#results">🏆<br>Results</a>
+<a href="#admitcard">🪪<br>Admit Card</a>
 <a href="#jobs">💼<br>Jobs</a>
 <a href="#admission">🎓<br>Admission</a>
 <a href="#scholarship">💰<br>Scholarship</a>
@@ -104,6 +116,7 @@ footer a{color:#fff}
 <div class="grid">
 <section class="panel" id="latest"><h3>📣 Latest Updates</h3><ul id="latestList"></ul></section>
 <section class="panel" id="results"><h3>🏆 Results</h3><ul id="resultsList"></ul></section>
+<section class="panel" id="admitcard"><h3>🪪 Admit Card</h3><ul id="admitCardList"></ul></section>
 <section class="panel" id="jobs"><h3>💼 Government & Other Jobs</h3><ul id="jobsList"></ul></section>
 <section class="panel" id="admission"><h3>🎓 Admission</h3><ul id="admissionList"></ul></section>
 <section class="panel" id="scholarship"><h3>💰 Scholarship</h3><ul id="scholarshipList"></ul></section>
@@ -147,6 +160,7 @@ footer a{color:#fff}
       <option value="">Select Category</option>
       <option>Latest Updates</option>
       <option>Results</option>
+      <option>Admit Card</option>
       <option>Jobs</option>
       <option>Admission</option>
       <option>Scholarship</option>
@@ -225,6 +239,7 @@ let links = [];
 const categoryMap = {
   "Latest Updates":"latestList",
   "Results":"resultsList",
+   "Admit Card":"admitCardList",
   "Jobs":"jobsList",
   "Admission":"admissionList",
   "Scholarship":"scholarshipList",
@@ -264,58 +279,93 @@ function render(){
     const category = categoryMap[item.category] || "latestList";
     const ul = $(category);
     const li = document.createElement("li");
+    const card = document.createElement("article");
+    card.className = "post-card";
+
+    const imageUrl = safeUrl(item.imageUrl);
+    if(imageUrl){
+      const img = document.createElement("img");
+      img.className = "post-thumb";
+      img.src = imageUrl;
+      img.alt = item.title || "Education post image";
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      card.appendChild(img);
+    }
+
+    const heading = makeText("strong", item.title || "Education Post");
+    heading.style.fontSize = "18px";
+    card.appendChild(heading);
+
+    const summary = item.shortDescription || item.description || "";
+    if(summary) card.appendChild(makeText("div", summary, "post-summary"));
+
+    // Expand article inside the website; clicking the post does not redirect away.
+    const details = document.createElement("details");
+    const summaryEl = makeText("summary", "📖 Read Full Article / View Details", "article-toggle");
+    details.appendChild(summaryEl);
+
+    const body = document.createElement("div");
+    body.className = "article-body";
+    const articleText = item.fullArticle || item.article || item.description || item.shortDescription || "Full article details have not been added yet.";
+    body.appendChild(makeText("div", articleText, "article-field"));
+
+    [["Important Dates",item.importantDates],["Eligibility",item.eligibility],["Application Fee",item.applicationFee]].forEach(([label,value])=>{
+      if(value) {
+        const field=document.createElement("div");
+        field.className="article-field";
+        const strong=makeText("strong",label+": ");
+        field.append(strong,document.createTextNode(value));
+        body.appendChild(field);
+      }
+    });
 
     const valid = safeUrl(item.url);
-    const a = document.createElement("a");
-    a.textContent = (item.title || "Education Link") + " ↗";
-    a.href = valid || "#";
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    if(!valid) a.removeAttribute("href");
-
-    li.appendChild(a);
-
-    if(item.description){
-      li.appendChild(makeText("div",item.description,"notice"));
+    if(valid){
+      const actions=document.createElement("div");
+      actions.className="post-actions";
+      const official=document.createElement("a");
+      official.href=valid;
+      official.target="_blank";
+      official.rel="noopener noreferrer";
+      official.className="post-action";
+      official.textContent=item.urlLabel || (item.postType==="pdf" ? "⬇ Download PDF" : "🌐 Official Apply / Download Link");
+      actions.appendChild(official);
+      body.appendChild(actions);
     }
+    details.appendChild(body);
+    card.appendChild(details);
 
-    // Management controls are only rendered for authenticated Admin.
     if(isAdmin && item.id){
-      const edit = makeText("button","Edit","edit");
-      edit.type = "button";
-      edit.onclick = () => editLink(item);
-
-      const del = makeText("button","Remove","delete");
-      del.type = "button";
-      del.onclick = () => deleteLink(item);
-
-      li.append(edit,del);
+      const adminActions=document.createElement("div");
+      adminActions.className="post-actions";
+      const edit=makeText("button","Edit","edit");
+      edit.type="button"; edit.onclick=()=>editLink(item);
+      const del=makeText("button","Remove","delete");
+      del.type="button"; del.onclick=()=>deleteLink(item);
+      adminActions.append(edit,del);
+      card.appendChild(adminActions);
     }
-
+    li.appendChild(card);
     ul.appendChild(li);
 
     if(isAdmin && item.id){
-      const row = document.createElement("div");
-      row.className = "status";
-
+      const row=document.createElement("div");
+      row.className="status";
       row.appendChild(makeText("strong",item.title || "Untitled"));
       row.appendChild(makeText("div",item.category || ""));
-      row.appendChild(makeText("div",item.url || ""));
-
-      const editBtn = makeText("button","Edit","edit");
-      editBtn.onclick = () => editLink(item);
-
-      const deleteBtn = makeText("button","Remove","delete");
-      deleteBtn.onclick = () => deleteLink(item);
-
+      const editBtn=makeText("button","Edit","edit");
+      editBtn.onclick=()=>editLink(item);
+      const deleteBtn=makeText("button","Remove","delete");
+      deleteBtn.onclick=()=>deleteLink(item);
       row.append(editBtn,deleteBtn);
       $("manageLinks").appendChild(row);
     }
   });
 
-  if(links.length === 0){
+  if(links.length===0){
     Object.values(categoryMap).forEach(id=>{
-      $(id).append(makeText("li","No links published yet."));
+      $(id).append(makeText("li","No posts published yet."));
     });
   }
 }
