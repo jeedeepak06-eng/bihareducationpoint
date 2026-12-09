@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -405,5 +404,71 @@ $("linkForm").addEventListener("submit", async e => {
   const eligibility = $("eligibility").value.trim();
   const applicationFee = $("applicationFee").value.trim();
   const urlInput = $("url").value.trim();
+  const infoInput = $("infoUrl").value.trim();
 
-  const url = urlI
+  const url = urlInput ? safeUrl(urlInput) : "";
+  const infoUrl = infoInput ? safeUrl(infoInput) : "";
+  const image = imageUrl ? safeUrl(imageUrl) : "";
+
+  if (!title || !category) {
+    alert("Title and Category are required.");
+    return;
+  }
+
+  if (urlInput && !url) {
+    alert("Official link must be a valid HTTP/HTTPS URL.");
+    return;
+  }
+
+  if (imageUrl && !image) { alert("Image URL must be a valid HTTP/HTTPS URL."); return; }
+  if (infoInput && !infoUrl) { alert("Information link must be a valid HTTP/HTTPS URL."); return; }
+  try {
+    const postData={title,category,imageUrl:image,shortDescription,description:shortDescription,fullArticle,importantDates,eligibility,applicationFee,url,infoUrl,postType:"article",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid};
+    const editId=e.target.dataset.editId;
+    if(editId){await linksRef.doc(editId).update(postData);$("formStatus").textContent="Article updated successfully!";}
+    else{postData.createdAt=firebase.firestore.FieldValue.serverTimestamp();postData.createdBy=currentUser.uid;await linksRef.add(postData);$("formStatus").textContent="Post published successfully!";}
+    resetPostForm(); await loadLinks();
+
+  } catch (error) {
+    $("formStatus").textContent = "Publish failed: " + error.message;
+  }
+});
+  
+
+function resetPostForm(){
+  const form=$("linkForm");form.reset();delete form.dataset.editId;
+  $("publishButton").textContent="Publish Post";$("cancelEditButton").classList.add("hidden");
+}
+function editLink(item){
+  if(!isAdmin||!currentUser||currentUser.uid!==ADMIN_UID)return;
+  $("title").value=item.title||"";$("category").value=item.category||"";$("imageUrl").value=item.imageUrl||"";
+  $("shortDescription").value=item.shortDescription||item.description||"";$("fullArticle").value=item.fullArticle||item.article||"";
+  $("importantDates").value=item.importantDates||"";$("eligibility").value=item.eligibility||"";$("applicationFee").value=item.applicationFee||"";
+  $("url").value=item.url||"";$("infoUrl").value=item.infoUrl||"";$("linkForm").dataset.editId=item.id;
+  $("publishButton").textContent="Update Article";$("cancelEditButton").classList.remove("hidden");
+  $("formStatus").textContent="Editing: "+(item.title||"Article");$("linkForm").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+async function deleteLink(item){
+  if(!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) return;
+  if(!confirm("Remove this link: " + item.title + "?")) return;
+
+  try{
+    await linksRef.doc(item.id).delete();
+    await loadLinks();
+  }catch(error){
+    alert("Delete failed: " + error.message);
+  }
+}
+
+function searchLinks(e){
+  e.preventDefault();
+  const q = $("searchBox").value.toLowerCase().trim();
+
+  document.querySelectorAll(".panel li").forEach(li=>{
+    li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
