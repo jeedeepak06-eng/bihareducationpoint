@@ -1,474 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0757c9">
 <title>Bihar Education Point</title>
-
 <style>
-:root{--navy:#082b66;--blue:#0757c9;--yellow:#ffd21f;--bg:#f3f7fc;--ink:#17243b}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:inherit}
-.ticker{background:#062451;color:#fff;padding:10px 4%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
-.brand{background:white;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-mark{font-size:42px}
-.logo h1{margin:0;font-size:clamp(24px,4vw,42px);color:var(--navy)}
-.logo h1 span{color:#c21e1e}
-.tag{font-weight:bold;color:#475a7a;margin-top:5px}
-.search{display:flex;gap:6px}
-.search input{padding:12px;border:1px solid #cbd5e1;border-radius:25px;min-width:220px}
-.search button{border:0;background:var(--blue);color:white;border-radius:25px;padding:0 18px;cursor:pointer}
-nav{background:#0846a0;color:#fff;display:flex;gap:4px;padding:8px 3%;overflow-x:auto}
-nav a{white-space:nowrap;text-decoration:none;padding:12px 15px;border-radius:8px;font-weight:bold}
-nav a:first-child,nav a:hover{background:var(--yellow);color:#111}
-.hero{margin:14px auto;max-width:1300px;background:linear-gradient(115deg,#d9efff,#fff 55%,#c5e2ff);border-radius:15px;padding:32px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.hero h2{font-size:clamp(27px,4vw,48px);margin:0 0 12px;color:var(--navy)}
-.hero p{font-size:18px}
-.pill{display:inline-block;background:var(--yellow);padding:12px 20px;border-radius:30px;font-weight:bold}
-.hero-side{font-size:clamp(25px,4vw,40px);font-weight:bold;color:#0b4b9b;text-align:center}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px auto;max-width:1300px;padding:0 12px}
-.quick a{background:#fff;border:1px solid #d5dfed;border-radius:10px;padding:15px 8px;text-align:center;text-decoration:none;font-weight:bold;box-shadow:0 2px 5px #0001}
-main{max-width:1300px;margin:14px auto;padding:0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.panel{background:#fff;border:1px solid #d9e2ef;border-radius:12px;overflow:hidden;box-shadow:0 2px 6px #0001}
-.panel h3{margin:0;background:var(--blue);color:white;padding:13px 16px}
-.panel ul{list-style:none;margin:0;padding:8px 16px}
-.panel li{padding:10px 0;border-bottom:1px solid #edf1f7}
-.panel li:last-child{border:0}
-.panel li a{text-decoration:none;color:#174a94}
-.panel li a:hover{text-decoration:underline}
-.admin{background:#fff;padding:18px;border-radius:12px;margin:20px 0;border:1px solid #d9e2ef}
-.admin h2{margin-top:0}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
-button{cursor:pointer}
-.formgrid button,.primary{background:#0757c9;color:#fff;border:0;padding:12px;border-radius:8px;font-weight:bold}
-.notice{font-size:13px;color:#59677d}
-.delete{background:#fee2e2;color:#991b1b;border:0;padding:6px 9px;border-radius:6px;margin-left:8px}
-.edit{background:#e0edff;color:#0846a0;border:0;padding:6px 9px;border-radius:6px;margin-left:8px}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.status{padding:10px;background:#f1f5f9;border-radius:8px;margin:10px 0}
-footer{background:#062451;color:white;padding:22px 4%;margin-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer a{color:#fff}
-
-.post-card{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #e1e8f2;border-radius:10px;background:#fff}
-.post-thumb{width:100%;max-height:220px;object-fit:cover;border-radius:8px}
-.post-summary{color:#52627a;white-space:pre-wrap}
-.article-toggle{font-weight:bold;color:#0846a0;cursor:pointer;padding:8px 0}
-.article-body{white-space:pre-wrap;line-height:1.6;padding:10px;background:#f7faff;border-radius:8px;margin-top:8px}
-.article-field{margin:8px 0;white-space:pre-wrap}
-.post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.post-action{display:inline-block;background:#0757c9;color:white!important;text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:bold}
-.post-action.secondary{background:#0b7550}
-.article-page{max-width:1000px;margin:22px auto;background:#fff;border:1px solid #d9e2ef;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px #0000000d}.article-hero{padding:22px 24px;background:linear-gradient(120deg,#e8f3ff,#fff)}.article-hero h1{margin:10px 0;color:var(--navy);font-size:clamp(25px,4vw,38px)}.article-date{color:#64748b;font-size:14px}.article-cover{width:100%;max-height:420px;object-fit:cover;display:block}.article-content{padding:24px;line-height:1.75}.article-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}.article-info-box{background:#f3f7fc;border:1px solid #dce6f2;border-radius:10px;padding:14px;white-space:pre-wrap}.article-info-box strong{display:block;color:#0846a0;margin-bottom:5px}.article-link-box{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.back-button{border:0;background:#e6eef9;color:#0846a0;padding:11px 16px;border-radius:8px;font-weight:bold}.hidden{display:none!important}
-@media(max-width:600px){.brand{justify-content:center;text-align:center}.logo{justify-content:center}.search input{min-width:0;width:65vw}.hero{padding:24px}.ticker{justify-content:center;text-align:center}}
+:root{--navy:#062d68;--blue:#0757c9;--red:#d71920;--ink:#17243b;--muted:#64748b;--bg:#f4f6fa;--line:#dce3ed;--gold:#ffcf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}a{color:inherit}button,input,textarea,select{font:inherit}
+.topline{background:#062451;color:#fff;padding:8px 4%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+.header{background:linear-gradient(110deg,#0757c9,#063b8b);color:#fff;padding:15px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:4px solid var(--red)}
+.brand{display:flex;align-items:center;gap:12px}.brandmark{width:54px;height:54px;border-radius:50%;background:#fff;color:#0757c9;display:grid;place-items:center;font-size:28px;border:3px solid var(--gold)}
+.brand h1{font-size:clamp(23px,4vw,36px);margin:0;font-family:Georgia,serif}.brand p{margin:4px 0 0;font-size:12px;letter-spacing:.5px}
+.search{display:flex;gap:5px}.search input{width:min(270px,60vw);padding:11px 13px;border:0;border-radius:4px}.search button{border:0;border-radius:4px;background:var(--gold);font-weight:bold;padding:0 15px;color:#15233a}
+nav{background:var(--red);display:flex;gap:0;overflow-x:auto;padding:0 3%;white-space:nowrap}nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:12px 14px;border-right:1px solid #ffffff40}nav a:hover{background:#a80d15}
+.wrap{max-width:1320px;margin:16px auto;padding:0 12px}.ticker{background:#fff;border:1px solid var(--line);padding:10px 12px;margin:12px auto;display:flex;gap:12px;align-items:center;overflow:hidden}.ticker b{background:var(--red);color:#fff;padding:7px 10px;white-space:nowrap}.ticker span{color:#12478d;font-size:13px;font-weight:bold}
+.shortcuts{display:grid;grid-template-columns:repeat(7,minmax(95px,1fr));gap:8px;margin:12px 0}.shortcut{background:#fff;border:1px solid var(--line);border-radius:6px;text-align:center;text-decoration:none;padding:12px 5px;font-size:12px;font-weight:bold;box-shadow:0 2px 5px #00000008}.shortcut:hover{border-color:var(--blue);color:var(--blue)}
+.homegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.panel{background:#fff;border:1px solid var(--line);box-shadow:0 2px 5px #00000009;min-width:0}.panel h2{margin:0;background:var(--blue);color:#fff;font-size:16px;padding:11px 13px}.panel ul{margin:0;padding:7px 14px 10px;list-style:none}.panel li{padding:8px 0;border-bottom:1px dashed #e3e8f0;font-size:13px;line-height:1.35}.panel li:last-child{border:0}.panel li a{text-decoration:none;color:#164c93}.panel li a:hover{color:var(--red);text-decoration:underline}.newtag{color:#d71920;font-size:10px;font-weight:bold}
+.post-link{display:flex;gap:9px;align-items:flex-start}.mini-thumb{width:55px;height:42px;object-fit:cover;border-radius:3px;flex-shrink:0}
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px;align-items:start}.article-main,.sidebox{background:#fff;border:1px solid var(--line);padding:14px;box-shadow:0 2px 6px #00000008}.article-title{font-family:Georgia,serif;color:#092f78;font-size:clamp(22px,3vw,30px);line-height:1.25;margin:4px 0 10px}.meta{font-size:12px;color:#64748b;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:13px}.article-thumb{display:block;width:100%;max-height:430px;object-fit:contain;background:#f1f5f9;margin:12px auto;border:1px solid var(--line)}.article-copy{font-family:Georgia,serif;font-size:16px;line-height:1.75;color:#273449;white-space:pre-wrap}.article-copy p{margin:0 0 13px}.section-title{text-align:center;color:#c21b22;font-family:Georgia,serif;font-size:22px;margin:22px 0 10px}.info-table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}.info-table th{background:#073c68;color:#fff;padding:9px;border:1px solid #b7c7d7}.info-table td{padding:9px;border:1px solid #cbd5e1;text-align:center}.info-table tr:nth-child(even){background:#f3f6fa}.info-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info-card{background:#f5f7fa;border:1px solid var(--line);border-left:3px solid var(--red);padding:12px;font-size:13px;line-height:1.55}.important-links{width:100%;border-collapse:collapse;margin:12px 0}.important-links td{border:1px solid #bbb;padding:9px;text-align:center;font-weight:bold}.important-links td:first-child{color:#9f1717}.important-links a{color:#0649a5}.actionrow{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.btn{display:inline-block;border:0;border-radius:4px;padding:10px 15px;background:var(--blue);color:#fff!important;text-decoration:none;font-weight:bold;font-size:13px}.btn.green{background:#0b7550}.sidebox{margin-bottom:13px}.sidebox h3{margin:-14px -14px 10px;background:var(--blue);color:#fff;padding:10px;font-size:15px}.toolitem{display:block;text-decoration:none;border:1px solid var(--line);padding:9px;margin:7px 0;border-radius:4px;font-size:13px;color:#174a94}.sidepost{display:block;text-decoration:none;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12px;color:#174a94;line-height:1.4}
+.related{margin:20px 0;background:#fff;padding:14px;border:1px solid var(--line)}.related h3{color:#102f79}.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.related-card{text-decoration:none;font-size:13px;font-weight:bold}.related-card img{width:100%;height:100px;object-fit:cover;display:block;margin-bottom:6px}
+footer{background:#050505;color:#fff;border-top:3px solid var(--red);margin-top:25px;padding:24px 4% 10px}.footergrid{max-width:1320px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:22px}.footergrid h3{font-size:15px}.footergrid a{display:block;color:#ddd;text-decoration:none;font-size:12px;margin:9px 0}.copyright{text-align:center;border-top:1px solid #333;margin-top:18px;padding-top:12px;font-size:11px;color:#aaa}
+.admin{background:#fff;border:1px solid var(--line);padding:18px;margin:20px 0;border-radius:7px}.admin h2{margin-top:0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:5px}.formgrid textarea{grid-column:1/-1}.formgrid button{background:var(--blue);color:#fff;border:0;padding:12px;border-radius:5px;font-weight:bold}.wide{grid-column:1/-1}.status{background:#f1f5f9;padding:10px;margin:10px 0;font-size:13px}.adminrow{border:1px solid var(--line);padding:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.edit{background:#e0edff;color:#0846a0;border:0;padding:7px 10px;border-radius:4px}.delete{background:#fee2e2;color:#991b1b;border:0;padding:7px 10px;border-radius:4px}.comment-note{background:#f5f7fa;padding:12px;border:1px solid var(--line);font-size:13px;color:#59677d}
+.backtop{position:fixed;right:14px;bottom:14px;background:#082f79;color:#fff;text-decoration:none;padding:9px 12px;border-radius:4px}
+@media(max-width:900px){.homegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcuts{grid-template-columns:repeat(4,1fr)}.article-layout{grid-template-columns:minmax(0,1fr) 250px}.footergrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topline{justify-content:center;text-align:center}.header{justify-content:center;text-align:center}.brand{justify-content:center}.search{width:100%;justify-content:center}.search input{width:70%}.homegrid{grid-template-columns:1fr}.shortcuts{grid-template-columns:repeat(3,1fr)}.article-layout{grid-template-columns:1fr}.related-grid{grid-template-columns:repeat(2,1fr)}.footergrid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.formgrid textarea,.wide{grid-column:auto}.article-copy{font-size:15px}}
 </style>
 </head>
-
 <body>
-
-<div class="ticker">
-<strong>📢 Bihar Education Point — Education Updates at One Place</strong>
-<span><a href="#admin-login" style="color:white;text-decoration:none;font-weight:bold">🔐 Admin Login</a> | Learn • Grow • Succeed</span>
-</div>
-
-<header class="brand">
-<div class="logo">
-<div class="logo-mark">🎓</div>
-<div><h1>Bihar <span>Education</span> Point</h1><div class="tag">Education Information Portal of Bihar</div></div>
-</div>
-<form class="search" onsubmit="searchLinks(event)">
-<input id="searchBox" placeholder="Search jobs, results, scholarship..." aria-label="Search">
-<button>Search</button>
-</form>
+<div class="topline"><strong>📢 Bihar Education Point — Education Updates at One Place</strong><span><a href="#admin-login" style="color:#fff;text-decoration:none">🔐 Admin Login</a> | Learn • Grow • Succeed</span></div>
+<header class="header" id="top">
+  <div class="brand"><div class="brandmark">🎓</div><div><h1>Bihar Education Point</h1><p>EDUCATION INFORMATION PORTAL OF BIHAR</p></div></div>
+  <form class="search" id="searchForm"><input id="searchBox" placeholder="Search jobs, results, scholarship..." aria-label="Search"><button>Search</button></form>
 </header>
-
 <nav>
-<a href="#">🏠 Home</a>
-<a href="#latest">🔔 Latest News</a>
-<a href="#results">🏆 Results</a>
-<a href="#admitcard">🪪 Admit Card</a>
-<a href="#jobs">💼 Jobs</a>
-<a href="#admission">🎓 Admission</a>
-<a href="#scholarship">💰 Scholarship</a>
-<a href="#links">🔗 Important Links</a>
+  <a href="#" data-home>Home</a><ahref="#latest">Latest Update</a><a href="#jobs">Latest Jobs</a><a href="#results">Results</a><a href="#admitcard">Admit Card</a><a href="#scholarship">Scholarship</a><a href="#admission">Admission</a><a href="#answerkey">Answer Key</a><a href="#admin-login">Admin</a>
 </nav>
-
-<section class="hero">
-<div><h2>Bihar Education Point</h2><p>All education-related information at one place.</p><span class="pill">Results • Jobs • Admission • Scholarship</span></div>
-<div class="hero-side">Educated Bihar<br><span style="color:#c51f27">Developed Bihar</span> 📚</div>
-</section>
-
-<div class="quick">
-<a href="#latest">🔔<br>Latest Updates</a>
-<a href="#results">🏆<br>Results</a>
-<a href="#admitcard">🪪<br>Admit Card</a>
-<a href="#jobs">💼<br>Jobs</a>
-<a href="#admission">🎓<br>Admission</a>
-<a href="#scholarship">💰<br>Scholarship</a>
-<a href="#links">🔗<br>Important Links</a>
-</div>
-
-<main>
-<div class="grid">
-<section class="panel" id="latest"><h3>📣 Latest Updates</h3><ul id="latestList"></ul></section>
-<section class="panel" id="results"><h3>🏆 Results</h3><ul id="resultsList"></ul></section>
-<section class="panel" id="admitcard"><h3>🪪 Admit Card</h3><ul id="admitCardList"></ul></section>
-<section class="panel" id="jobs"><h3>💼 Government & Other Jobs</h3><ul id="jobsList"></ul></section>
-<section class="panel" id="admission"><h3>🎓 Admission</h3><ul id="admissionList"></ul></section>
-<section class="panel" id="scholarship"><h3>💰 Scholarship</h3><ul id="scholarshipList"></ul></section>
-<section class="panel" id="links"><h3>🔗 Important Links</h3><ul id="otherList"></ul></section>
-</div>
-
-<section id="articleView" class="article-page hidden" aria-live="polite"></section>
-
-<!-- Admin Login -->
-<section class="admin" id="admin-login">
-<h2>🔐 Admin Login</h2>
-<p class="notice">Website management is restricted to the authorized administrator.</p>
-
-<form id="loginForm">
-<div class="formgrid">
-<input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin Email">
-<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin Password">
-<button type="submit">Login</button>
-</div>
-</form>
-
-<div id="loginStatus" class="status">You are browsing as a visitor. Read-only access.</div>
-
-<div id="adminArea" class="hidden">
-<h2>👑 Admin Dashboard</h2>
-<p id="adminIdentity"></p>
-<button id="logoutBtn" class="primary" type="button">Logout</button>
-
-<hr>
-
-<h3>➕ Add / Update Education Link</h3>
-
-<h3>📝 Create Education Post</h3>
-
-<form id="linkForm">
-
-  <div class="formgrid">
-
-    <input id="title" required
-      placeholder="Post Title">
-
-    <select id="category" required>
-      <option value="">Select Category</option>
-      <option>Latest Updates</option>
-      <option>Results</option>
-      <option>Admit Card</option>
-      <option>Jobs</option>
-      <option>Admission</option>
-      <option>Scholarship</option>
-      <option>Important Links</option>
-    </select>
-
-    <input id="imageUrl" type="url"
-      placeholder="Thumbnail Image URL">
-
-    <input id="shortDescription"
-      maxlength="300"
-      placeholder="Short Description">
-
-    <textarea id="fullArticle" rows="8"
-      placeholder="Full Post Information"></textarea>
-
-    <input id="importantDates"
-      placeholder="Important Dates">
-
-    <input id="eligibility"
-      placeholder="Eligibility">
-
-    <input id="applicationFee"
-      placeholder="Application Fee">
-
-    <input id="url" type="url" placeholder="Official Apply Link">
-    <input id="infoUrl" type="url" placeholder="Information / Official Notification Link (optional)">
-    <button id="publishButton" type="submit">Publish Post</button>
-    <button id="cancelEditButton" type="button" class="hidden">Cancel Edit</button>
-
+<div class="wrap">
+  <div class="ticker"><b>BREAKING NEWS</b><span id="tickerText">Bihar Education Point पर सभी शिक्षा और सरकारी नौकरी की जानकारी प्राप्त करें।</span></div>
+  <div id="homeView">
+    <div class="shortcuts">
+      <a class="shortcut" href="#jobs">💼<br>Latest Jobs</a><a class="shortcut" href="#results">🏆<br>Results</a><a class="shortcut" href="#admitcard">🪪<br>Admit Card</a><a class="shortcut" href="#scholarship">💰<br>Scholarship</a><a class="shortcut" href="#admission">🎓<br>Admission</a><a class="shortcut" href="#answerkey">📝<br>Answer Key</a><a class="shortcut" href="#links">🔗<br>Important Links</a>
+    </div>
+    <div class="homegrid" id="homeGrid">
+      <section class="panel" id="latest"><h2>Latest Updates</h2><ul id="latestList"></ul></section>
+      <section class="panel" id="jobs"><h2>Latest Jobs</h2><ul id="jobsList"></ul></section>
+      <section class="panel" id="results"><h2>Sarkari Result</h2><ul id="resultsList"></ul></section>
+      <section class="panel" id="admitcard"><h2>Admit Card</h2><ul id="admitCardList"></ul></section>
+      <section class="panel" id="scholarship"><h2>Scholarship</h2><ul id="scholarshipList"></ul></section>
+      <section class="panel" id="admission"><h2>Admission</h2><ul id="admissionList"></ul></section>
+      <section class="panel" id="answerkey"><h2>Answer Key</h2><ul id="answerKeyList"></ul></section>
+      <section class="panel" id="links"><h2>Important Links</h2><ul id="otherList"></ul></section>
+    </div>
   </div>
-
-</form>
-  
-<p id="formStatus" class="notice"></p>
-<h3>Manage Published Links</h3>
-<div id="manageLinks"></div>
+  <div id="articleView" class="hidden"></div>
+  <section class="admin" id="admin-login">
+    <h2>🔐 Admin Login</h2><p style="color:#64748b;font-size:13px">Website management is restricted to the authorized administrator. Visitors can only read published posts.</p>
+    <form id="loginForm"><div class="formgrid"><input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin Email"><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin Password"><button type="submit">Login</button></div></form>
+    <div id="loginStatus" class="status">Visitor mode: read-only access.</div>
+    <div id="adminArea" class="hidden">
+      <h2>👑 Admin Dashboard</h2><p id="adminIdentity"></p><button id="logoutBtn" class="btn" type="button">Logout</button>
+      <hr><h3 id="formHeading">➕ Publish New Article</h3>
+      <form id="postForm"><input id="editId" type="hidden">
+        <div class="formgrid">
+          <input id="title" required placeholder="Article Title">
+          <select id="category" required><option value="">Select Category</option><option>Latest Updates</option><option>Jobs</option><option>Results</option><option>Admit Card</option><option>Scholarship</option><option>Admission</option><option>Answer Key</option><option>Important Links</option></select>
+          <input id="imageUrl" type="url" placeholder="Thumbnail Image URL">
+          <input id="publishDate" type="date">
+          <input id="shortDescription" class="wide" maxlength="400" placeholder="Short Description">
+          <textarea id="fullArticle" rows="9" placeholder="Full Article / Complete Information"></textarea>
+          <input id="importantDates" placeholder="Important Dates">
+          <input id="eligibility" placeholder="Eligibility">
+          <input id="applicationFee" placeholder="Application Fee">
+          <input id="ageLimit" placeholder="Age Limit">
+          <input id="vacancyDetails" placeholder="Vacancy / Course Details">
+          <input id="applyUrl" type="url" placeholder="Apply / Download Link">
+          <input id="infoUrl" type="url" placeholder="Official Information / Notification Link">
+          <input id="applyLabel" placeholder="Apply Link Button Text (optional)">
+          <input id="infoLabel" placeholder="Information Link Button Text (optional)">
+          <button type="submit" id="savePostBtn">Publish Article</button><button type="button" id="cancelEditBtn" class="hidden" style="background:#64748b">Cancel Edit</button>
+        </div>
+      </form>
+      <p id="formStatus" class="status"></p><h3>Manage Published Articles</h3><div id="managePosts"></div>
+    </div>
+  </section>
 </div>
-</section>
-</main>
-
-<footer>
-<div><strong>© <span id="year"></span> Bihar Education Point</strong><br>Designed with ❤️ for students</div>
-<div>Privacy Policy | Disclaimer | Contact</div>
-<div>Education is the key to success.</div>
-</footer>
-
-<!-- Firebase SDK compat -->
+<footer><div class="footergrid">
+  <div><div style="font-size:27px">🎓</div><h2>Bihar Education Point</h2><p style="font-size:12px;color:#ccc;line-height:1.6">bihareducationpoint.netlify.app पर सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, स्कॉलरशिप और शिक्षा से जुड़ी जानकारी प्राप्त करें। Official notification जरूर जाँचें।</p></div>
+  <div><h3>Quick Links</h3><a href="#latest">Latest Updates</a><a href="#jobs">Latest Jobs</a><a href="#results">Results</a><a href="#admitcard">Admit Card</a><a href="#scholarship">Scholarship</a></div>
+  <div><h3>Important</h3><a href="#admin-login">Admin Login</a><a href="#top">About Us</a><a href="#top">Privacy Policy</a><a href="#top">Disclaimer</a></div>
+  <div><h3>Disclaimer</h3><p style="font-size:12px;color:#ccc;line-height:1.6">यह वेबसाइट शिक्षा संबंधी जानकारी साझा करती है। अंतिम और प्रमाणित जानकारी के लिए संबंधित आधिकारिक वेबसाइट देखें।</p></div>
+</div><div class="copyright">© <span id="year"></span> Bihar Education Point | All Rights Reserved</div></footer>
+<a class="backtop" href="#top">↑</a>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyA1XKEWFjbigpJalICXexNuMiLuvSD5O9s",
-  authDomain: "bihar-education-point-48a3f.firebaseapp.com",
-  projectId: "bihar-education-point-48a3f",
-  storageBucket: "bihar-education-point-48a3f.firebasestorage.app",
-  messagingSenderId: "515646929011",
-  appId: "1:515646929011:web:07a42b7a924357567ed206",
-  measurementId: "G-RJSF2F46JT"
-};
-
+const firebaseConfig={apiKey:"AIzaSyA1XKEWFjbigpJalICXexNuMiLuvSD5O9s",authDomain:"bihar-education-point-48a3f.firebaseapp.com",projectId:"bihar-education-point-48a3f",storageBucket:"bihar-education-point-48a3f.firebasestorage.app",messagingSenderId:"515646929011",appId:"1:515646929011:web:07a42b7a924357567ed206",measurementId:"G-RJSF2F46JT"};
+const ADMIN_UID="oAIZsD42GPVDT9T41UHaAmvBCtF3";
 firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
-const db = firebase.firestore();
-const linksRef = db.collection("educationLinks");
-
-const ADMIN_UID = "oAIZsD42GPVDT9T41UHaAmvBCtF3";
-
-let currentUser = null;
-let isAdmin = false;
-let links = [];
-
-const categoryMap = {
-  "Latest Updates":"latestList",
-  "Results":"resultsList",
-   "Admit Card":"admitCardList",
-  "Jobs":"jobsList",
-  "Admission":"admissionList",
-  "Scholarship":"scholarshipList",
-  "Important Links":"otherList"
-};
-
-const $ = id => document.getElementById(id);
-
-$("year").textContent = new Date().getFullYear();
-
-function safeUrl(value){
-  try{
-    const u = new URL(value);
-    if(u.protocol === "https:" || u.protocol === "http:"){
-      return u.href;
-    }
-  }catch(e){}
-  return null;
+const auth=firebase.auth(),db=firebase.firestore(),postsRef=db.collection("educationLinks");
+let currentUser=null,isAdmin=false,posts=[];
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+const categoryMap={"Latest Updates":"latestList","Jobs":"jobsList","Results":"resultsList","Admit Card":"admitCardList","Scholarship":"scholarshipList","Admission":"admissionList","Answer Key":"answerKeyList","Important Links":"otherList"};
+function safeUrl(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:null}catch(e){return null}}
+function textEl(tag,txt,cls){const e=document.createElement(tag);e.textContent=txt||"";if(cls)e.className=cls;return e}
+function dateText(item){let d=item.publishDate;if(item.createdAt&&item.createdAt.toDate)d=item.createdAt.toDate();if(typeof d==="string"&&d.length>=10){const x=new Date(d);if(!isNaN(x))return x.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"})}if(d instanceof Date)return d.toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});return "Date not specified"}
+function articleHref(item){return "#article/"+encodeURIComponent(item.id)}
+function clearLists(){Object.values(categoryMap).forEach(id=>$(id).replaceChildren())}
+function renderHome(){
+ clearLists();
+ posts.forEach(p=>{const ul=$(categoryMap[p.category]||"latestList");if(!ul)return;const li=document.createElement("li"),a=document.createElement("a");a.href=articleHref(p);a.className="post-link";const imgUrl=safeUrl(p.imageUrl);if(imgUrl){const im=document.createElement("img");im.src=imgUrl;im.className="mini-thumb";im.alt="";im.loading="lazy";a.appendChild(im)}const label=textEl("span",(p.title||"Education Update")+"  ");label.appendChild(textEl("span","NEW","newtag"));a.appendChild(label);li.appendChild(a);ul.appendChild(li)});
+ Object.values(categoryMap).forEach(id=>{if(!$(id).children.length)$(id).append(textEl("li","No posts published yet."))});
+ $("tickerText").textContent=posts.slice(0,4).map(p=>p.title).join("  •  ")||"Bihar Education Point पर सभी शिक्षा और सरकारी नौकरी की जानकारी प्राप्त करें।";
 }
-
-function clearLists(){
-  Object.values(categoryMap).forEach(id => $(id).replaceChildren());
+function addSection(parent,title,content){if(!content)return;const h=textEl("h2",title,"section-title");parent.appendChild(h);const p=textEl("div",content,"article-copy");parent.appendChild(p)}
+function renderArticle(id){
+ const p=posts.find(x=>x.id===id);if(!p){$("homeView").classList.remove("hidden");$("articleView").classList.add("hidden");return}
+ $("homeView").classList.add("hidden");const view=$("articleView");view.classList.remove("hidden");view.replaceChildren();
+ const layout=textEl("div","","article-layout"),main=textEl("article","","article-main"),side=textEl("aside","");
+ main.appendChild(textEl("h1",p.title||"Education Update","article-title"));main.appendChild(textEl("div","By Bihar Education Point  |  Published: "+dateText(p),"meta"));
+ const img=safeUrl(p.imageUrl);if(img){const im=document.createElement("img");im.src=img;im.className="article-thumb";im.alt=p.title||"Article thumbnail";main.appendChild(im)}
+ if(p.shortDescription)main.appendChild(textEl("p",p.shortDescription,"article-copy"));
+ const copy=textEl("div",p.fullArticle||p.article||p.description||"Complete information will be updated soon.","article-copy");main.appendChild(copy);
+ const fields=[["Important Dates",p.importantDates],["Eligibility",p.eligibility],["Application Fee",p.applicationFee],["Age Limit",p.ageLimit],["Vacancy / Course Details",p.vacancyDetails]].filter(x=>x[1]);
+ if(fields.length){main.appendChild(textEl("h2","Important Information","section-title"));const table=document.createElement("table");table.className="info-table";const tr=document.createElement("tr");tr.innerHTML="<th>Details</th><th>Information</th>";table.appendChild(tr);fields.forEach(([k,v])=>{const r=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent=k;b.textContent=v;r.append(a,b);table.appendChild(r)});main.appendChild(table)}
+ const apply=safeUrl(p.applyUrl||p.url),info=safeUrl(p.infoUrl||p.informationUrl);if(apply||info){main.appendChild(textEl("h2","Important Links","section-title"));const t=document.createElement("table");t.className="important-links";[[p.applyLabel||"Apply Online",apply],[p.infoLabel||"Official Information / Notification",info]].forEach(([label,url])=>{if(url){const r=document.createElement("tr"),c1=document.createElement("td"),c2=document.createElement("td"),a=document.createElement("a");c1.textContent=label;a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Click Here";c2.appendChild(a);r.append(c1,c2);t.appendChild(r)}});main.appendChild(t)}
+ const act=textEl("div","","actionrow");if(apply){const a=textEl("a",p.applyLabel||"Apply Online","btn");a.href=apply;a.target="_blank";a.rel="noopener noreferrer";act.appendChild(a)}if(info){const a=textEl("a",p.infoLabel||"Official Notification","btn green");a.href=info;a.target="_blank";a.rel="noopener noreferrer";act.appendChild(a)}if(act.children.length)main.appendChild(act);
+ const tools=textEl("section","","sidebox");tools.appendChild(textEl("h3","⚒ Important Tools"));[["Image Compress","https://www.iloveimg.com/compress-image"],["Image Resize","https://www.iloveimg.com/resize-image"],["PDF Compress","https://www.ilovepdf.com/compress_pdf"],["Age Calculator","https://www.calculator.net/age-calculator.html"]].forEach(([n,u])=>{const a=textEl("a",n+"  ›","toolitem");a.href=u;a.target="_blank";a.rel="noopener noreferrer";tools.appendChild(a)});side.appendChild(tools);
+ const latest=textEl("section","","sidebox");latest.appendChild(textEl("h3","Latest Updates"));posts.slice(0,12).forEach(x=>{const a=textEl("a",x.title,"sidepost");a.href=articleHref(x);latest.appendChild(a)});side.appendChild(latest);
+ const notice=textEl("section","","sidebox");notice.appendChild(textEl("h3","Important Notice"));notice.appendChild(textEl("p","किसी भी आवेदन से पहले संबंधित विभाग की Official Notification और Eligibility जरूर जाँचें।","article-copy"));side.appendChild(notice);
+ layout.append(main,side);view.appendChild(layout);
+ const related=posts.filter(x=>x.id!==p.id).slice(0,6);if(related.length){const r=textEl("section","","related");r.appendChild(textEl("h3","Related Posts"));const g=textEl("div","","related-grid");related.forEach(x=>{const a=textEl("a",x.title,"related-card");a.href=articleHref(x);const u=safeUrl(x.imageUrl);if(u){const im=document.createElement("img");im.src=u;im.alt="";a.prepend(im)}g.appendChild(a)});r.appendChild(g);view.appendChild(r)}
+ view.appendChild(textEl("div","Comments are not enabled. Visitors can read published information only.","comment-note"));
+ if(isAdmin){const adminBar=textEl("div","","admin");adminBar.appendChild(textEl("strong","Admin controls"));const eb=textEl("button","Edit Article","edit");eb.onclick=()=>fillForm(p);const dbtn=textEl("button","Delete Article","delete");dbtn.onclick=()=>deletePost(p);adminBar.append(eb,dbtn);view.appendChild(adminBar)}
 }
-
-function makeText(tag, text, className){
-  const el = document.createElement(tag);
-  el.textContent = text || "";
-  if(className) el.className = className;
-  return el;
-}
-
-function formatPostDate(item){
-  const v=item.createdAt||item.updatedAt;
-  if(v&&typeof v.toDate==="function") return v.toDate().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
-  if(v instanceof Date) return v.toLocaleDateString("en-IN");
-  return item.publishDate||"Date not available";
-}
-function render(){
-  clearLists(); $("manageLinks").replaceChildren();
-  links.forEach(item=>{
-    const li=document.createElement("li"), card=document.createElement("article"); card.className="post-card";
-    const imageUrl=safeUrl(item.imageUrl);
-    if(imageUrl){const img=document.createElement("img");img.className="post-thumb";img.src=imageUrl;img.alt=item.title||"Education post image";img.loading="lazy";img.onerror=()=>img.remove();card.appendChild(img);}
-    const heading=makeText("strong",item.title||"Education Post");heading.style.fontSize="18px";card.appendChild(heading);
-    card.appendChild(makeText("small","📅 "+formatPostDate(item),"article-date"));
-    const summary=item.shortDescription||item.description||"";if(summary)card.appendChild(makeText("div",summary,"post-summary"));
-    const read=document.createElement("a");read.className="post-action";read.href="#article/"+encodeURIComponent(item.id);read.textContent="📖 Read Full Article";card.appendChild(read);
-    if(isAdmin&&item.id){const actions=document.createElement("div");actions.className="post-actions";const edit=makeText("button","Edit","edit");edit.type="button";edit.onclick=()=>editLink(item);const del=makeText("button","Remove","delete");del.type="button";del.onclick=()=>deleteLink(item);actions.append(edit,del);card.appendChild(actions);}
-    li.appendChild(card);($(categoryMap[item.category]||"latestList")&&$(categoryMap[item.category]||"latestList").appendChild(li));
-    if(isAdmin&&item.id){const row=document.createElement("div");row.className="status";row.appendChild(makeText("strong",item.title||"Untitled"));row.appendChild(makeText("div",item.category||""));const eb=makeText("button","Edit","edit");eb.onclick=()=>editLink(item);const db=makeText("button","Remove","delete");db.onclick=()=>deleteLink(item);row.append(eb,db);$("manageLinks").appendChild(row);}
-  });
-  if(!links.length)Object.values(categoryMap).forEach(id=>$(id).append(makeText("li","No posts published yet.")));
-}
-function renderArticlePage(){
-  const m=location.hash.match(/^#article\/(.+)$/), id=m?decodeURIComponent(m[1]):null, view=$("articleView"), home=document.querySelector("main > .grid");
-  if(!id){view.classList.add("hidden");home.classList.remove("hidden");return;}
-  const item=links.find(x=>x.id===id);view.replaceChildren();
-  if(!item){const c=makeText("div","Article not found.","article-content");const back=makeText("button","← Back to Home","back-button");back.onclick=()=>location.hash="";c.prepend(back);view.append(c);}
-  else{
-    const hero=document.createElement("div");hero.className="article-hero";const back=makeText("button","← Back to Home","back-button");back.onclick=()=>location.hash="";hero.append(back,makeText("div",item.category||"Education Update","article-date"),makeText("h1",item.title||"Education Article"),makeText("div","📅 Published: "+formatPostDate(item),"article-date"));view.appendChild(hero);
-    const image=safeUrl(item.imageUrl);if(image){const img=document.createElement("img");img.className="article-cover";img.src=image;img.alt=item.title||"Article thumbnail";img.onerror=()=>img.remove();view.appendChild(img);}
-    const c=document.createElement("div");c.className="article-content";c.appendChild(makeText("div",item.fullArticle||item.article||item.description||item.shortDescription||"Full article details have not been added yet.","article-field"));
-    const grid=document.createElement("div");grid.className="article-info-grid";
-    [["Important Dates",item.importantDates],["Eligibility",item.eligibility],["Application Fee",item.applicationFee]].forEach(([label,value])=>{if(value){const box=document.createElement("div");box.className="article-info-box";box.append(makeText("strong",label),document.createTextNode(value));grid.appendChild(box);}});
-    if(grid.childElementCount)c.appendChild(grid);
-    const actions=document.createElement("div");actions.className="article-link-box";
-    [[item.url,item.urlLabel||"Apply Online","post-action"],[item.infoUrl,"Official Information / Notification","post-action secondary"]].forEach(([u,label,cls])=>{const valid=safeUrl(u);if(valid){const a=document.createElement("a");a.className=cls;a.href=valid;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;actions.appendChild(a);}});
-    if(actions.childElementCount)c.appendChild(actions);view.appendChild(c);
-    if(isAdmin){const bar=document.createElement("div");bar.className="article-content";const edit=makeText("button","Edit Article","edit");edit.onclick=()=>editLink(item);const del=makeText("button","Delete Article","delete");del.onclick=()=>deleteLink(item);bar.append(edit,del);view.appendChild(bar);}
-  }
-  home.classList.add("hidden");view.classList.remove("hidden");
-}
-
-async function loadLinks(){
-  try{
-    const snapshot = await linksRef.get();
-    links = snapshot.docs.map(doc=>({
-      id:doc.id,
-      ...doc.data()
-    }));
-
-    links.sort((a,b)=>{
-      const ta = a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-      const tb = b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-      return tb-ta;
-    });
-
-    render();
-    renderArticlePage();
-  }catch(error){
-    console.error(error);
-    $("loginStatus").textContent =
-      "Could not load links. Check Firestore Rules and internet connection.";
-  }
-}
-
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-
-  const email = $("adminEmail").value.trim();
-  const password = $("adminPassword").value;
-
-  $("loginStatus").textContent = "Signing in...";
-
-  try{
-    const result = await auth.signInWithEmailAndPassword(email,password);
-
-    if(result.user.uid !== ADMIN_UID){
-      await auth.signOut();
-      $("loginStatus").textContent =
-        "Access denied. This account is not the authorized Admin.";
-      return;
-    }
-
-    $("adminPassword").value = "";
-  }catch(error){
-    $("loginStatus").textContent =
-      "Login failed: " + error.message;
-  }
+function route(){const m=location.hash.match(/^#article\/(.+)$/);if(m)renderArticle(decodeURIComponent(m[1]));else{$("articleView").classList.add("hidden");$("homeView").classList.remove("hidden")}}
+async function loadPosts(){try{const snap=await postsRef.get();posts=snap.docs.map(d=>({id:d.id,...d.data()}));posts.sort((a,b)=>{const ta=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0,tb=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return tb-ta});renderHome();renderManage();route()}catch(e){console.error(e);$("loginStatus").textContent="Posts load नहीं हो पाए। Firestore Rules और Internet connection जाँचें: "+e.message}}
+function renderManage(){const box=$("managePosts");if(!box)return;box.replaceChildren();if(!isAdmin)return;posts.forEach(p=>{const row=textEl("div","","adminrow"),left=textEl("span",(p.title||"Untitled")+" — "+(p.category||""));const edit=textEl("button","Edit","edit");edit.onclick=()=>fillForm(p);const del=textEl("button","Delete","delete");del.onclick=()=>deletePost(p);row.append(left,edit,del);box.appendChild(row)})}
+function resetForm(){ $("postForm").reset();$("editId").value="";$("formHeading").textContent="➕ Publish New Article";$("savePostBtn").textContent="Publish Article";$("cancelEditBtn").classList.add("hidden")}
+function fillForm(p){if(!isAdmin)return;$("editId").value=p.id;$("title").value=p.title||"";$("category").value=p.category||"";$("imageUrl").value=p.imageUrl||"";$("publishDate").value=(p.publishDate||"").slice(0,10);$("shortDescription").value=p.shortDescription||p.description||"";$("fullArticle").value=p.fullArticle||p.article||"";$("importantDates").value=p.importantDates||"";$("eligibility").value=p.eligibility||"";$("applicationFee").value=p.applicationFee||"";$("ageLimit").value=p.ageLimit||"";$("vacancyDetails").value=p.vacancyDetails||"";$("applyUrl").value=p.applyUrl||p.url||"";$("infoUrl").value=p.infoUrl||p.informationUrl||"";$("applyLabel").value=p.applyLabel||"";$("infoLabel").value=p.infoLabel||"";$("formHeading").textContent="✏️ Edit Article";$("savePostBtn").textContent="Update Article";$("cancelEditBtn").classList.remove("hidden");$("admin-login").scrollIntoView({behavior:"smooth"})}
+$("cancelEditBtn").onclick=resetForm;
+$("postForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin||!currentUser||currentUser.uid!==ADMIN_UID){alert("Admin login required.");return}
+ const raw={title:$("title").value.trim(),category:$("category").value,imageUrl:$("imageUrl").value.trim(),publishDate:$("publishDate").value,shortDescription:$("shortDescription").value.trim(),fullArticle:$("fullArticle").value.trim(),importantDates:$("importantDates").value.trim(),eligibility:$("eligibility").value.trim(),applicationFee:$("applicationFee").value.trim(),ageLimit:$("ageLimit").value.trim(),vacancyDetails:$("vacancyDetails").value.trim(),applyUrl:$("applyUrl").value.trim(),infoUrl:$("infoUrl").value.trim(),applyLabel:$("applyLabel").value.trim(),infoLabel:$("infoLabel").value.trim()};
+ if(!raw.title||!raw.category){alert("Title और Category जरूरी हैं।");return}
+ for(const k of ["imageUrl","applyUrl","infoUrl"]){if(raw[k]&&!safeUrl(raw[k])){alert("कृपया सही HTTP/HTTPS URL डालें: "+k);return}}
+ const data={...raw,description:raw.shortDescription,url:raw.applyUrl,postType:"article",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid};
+ try{const id=$("editId").value;if(id){await postsRef.doc(id).update(data);$("formStatus").textContent="Article successfully updated."}else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();data.createdBy=currentUser.uid;await postsRef.add(data);$("formStatus").textContent="Article successfully published."}resetForm();await loadPosts()}catch(err){$("formStatus").textContent="Save failed: "+err.message}
 });
-
-$("logoutBtn").addEventListener("click",async()=>{await auth.signOut();});
-$("cancelEditButton").addEventListener("click",resetPostForm);
-window.addEventListener("hashchange",renderArticlePage);
-
-auth.onAuthStateChanged(async user=>{
-  currentUser = user;
-  isAdmin = !!user && user.uid === ADMIN_UID;
-
-  $("adminArea").classList.toggle("hidden",!isAdmin);
-  $("loginForm").classList.toggle("hidden",isAdmin);
-
-  if(isAdmin){
-    $("loginStatus").textContent = "Admin authenticated successfully.";
-    $("adminIdentity").textContent = "Signed in as: " + (user.email || "Admin");
-  }else if(user){
-    $("loginStatus").textContent = "Unauthorized account. Management disabled.";
-    await auth.signOut();
-  }else{
-    $("loginStatus").textContent = "Visitor mode: read-only access.";
-  }
-
-  await loadLinks();
-});
-
-
-$("linkForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  if (!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) {
-    alert("Admin login required.");
-    return;
-  }
-
-  const title = $("title").value.trim();
-  const category = $("category").value;
-  const imageUrl = $("imageUrl").value.trim();
-  const shortDescription = $("shortDescription").value.trim();
-  const fullArticle = $("fullArticle").value.trim();
-  const importantDates = $("importantDates").value.trim();
-  const eligibility = $("eligibility").value.trim();
-  const applicationFee = $("applicationFee").value.trim();
-  const urlInput = $("url").value.trim();
-  const infoInput = $("infoUrl").value.trim();
-
-  const url = urlInput ? safeUrl(urlInput) : "";
-  const infoUrl = infoInput ? safeUrl(infoInput) : "";
-  const image = imageUrl ? safeUrl(imageUrl) : "";
-
-  if (!title || !category) {
-    alert("Title and Category are required.");
-    return;
-  }
-
-  if (urlInput && !url) {
-    alert("Official link must be a valid HTTP/HTTPS URL.");
-    return;
-  }
-
-  if (imageUrl && !image) { alert("Image URL must be a valid HTTP/HTTPS URL."); return; }
-  if (infoInput && !infoUrl) { alert("Information link must be a valid HTTP/HTTPS URL."); return; }
-  try {
-    const postData={title,category,imageUrl:image,shortDescription,description:shortDescription,fullArticle,importantDates,eligibility,applicationFee,url,infoUrl,postType:"article",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:currentUser.uid};
-    const editId=e.target.dataset.editId;
-    if(editId){await linksRef.doc(editId).update(postData);$("formStatus").textContent="Article updated successfully!";}
-    else{postData.createdAt=firebase.firestore.FieldValue.serverTimestamp();postData.createdBy=currentUser.uid;await linksRef.add(postData);$("formStatus").textContent="Post published successfully!";}
-    resetPostForm(); await loadLinks();
-
-  } catch (error) {
-    $("formStatus").textContent = "Publish failed: " + error.message;
-  }
-});
-  
-
-function resetPostForm(){
-  const form=$("linkForm");form.reset();delete form.dataset.editId;
-  $("publishButton").textContent="Publish Post";$("cancelEditButton").classList.add("hidden");
-}
-function editLink(item){
-  if(!isAdmin||!currentUser||currentUser.uid!==ADMIN_UID)return;
-  $("title").value=item.title||"";$("category").value=item.category||"";$("imageUrl").value=item.imageUrl||"";
-  $("shortDescription").value=item.shortDescription||item.description||"";$("fullArticle").value=item.fullArticle||item.article||"";
-  $("importantDates").value=item.importantDates||"";$("eligibility").value=item.eligibility||"";$("applicationFee").value=item.applicationFee||"";
-  $("url").value=item.url||"";$("infoUrl").value=item.infoUrl||"";$("linkForm").dataset.editId=item.id;
-  $("publishButton").textContent="Update Article";$("cancelEditButton").classList.remove("hidden");
-  $("formStatus").textContent="Editing: "+(item.title||"Article");$("linkForm").scrollIntoView({behavior:"smooth",block:"center"});
-}
-
-async function deleteLink(item){
-  if(!isAdmin || !currentUser || currentUser.uid !== ADMIN_UID) return;
-  if(!confirm("Remove this link: " + item.title + "?")) return;
-
-  try{
-    await linksRef.doc(item.id).delete();
-    await loadLinks();
-  }catch(error){
-    alert("Delete failed: " + error.message);
-  }
-}
-
-function searchLinks(e){
-  e.preventDefault();
-  const q = $("searchBox").value.toLowerCase().trim();
-
-  document.querySelectorAll(".panel li").forEach(li=>{
-    li.style.display = li.textContent.toLowerCase().includes(q) ? "" : "none";
-  });
-}
+async function deletePost(p){if(!isAdmin||!currentUser||currentUser.uid!==ADMIN_UID)return;if(!confirm("Delete this article? "+p.title))return;try{await postsRef.doc(p.id).delete();await loadPosts()}catch(e){alert("Delete failed: "+e.message)}}
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginStatus").textContent="Signing in...";try{const r=await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),$("adminPassword").value);if(r.user.uid!==ADMIN_UID){await auth.signOut();$("loginStatus").textContent="Access denied: this account is not the authorized Admin.";return}$("adminPassword").value=""}catch(err){$("loginStatus").textContent="Login failed: "+err.message}});
+$("logoutBtn").onclick=()=>auth.signOut();
+auth.onAuthStateChanged(async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;$("adminArea").classList.toggle("hidden",!isAdmin);$("loginForm").classList.toggle("hidden",isAdmin);if(isAdmin){$("loginStatus").textContent="Admin authenticated successfully.";$("adminIdentity").textContent="Signed in as: "+(user.email||"Admin")}else if(user){$("loginStatus").textContent="Unauthorized account. Management disabled.";await auth.signOut()}else{$("loginStatus").textContent="Visitor mode: read-only access."}await loadPosts()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("searchBox").value.trim().toLowerCase();if(!q)return;const found=posts.find(p=>(p.title||"").toLowerCase().includes(q)||(p.shortDescription||"").toLowerCase().includes(q)||(p.fullArticle||"").toLowerCase().includes(q));if(found)location.hash=articleHref(found).slice(1);else alert("कोई matching article नहीं मिला।")});
+document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",()=>{location.hash="";route()}));
+window.addEventListener("hashchange",route);
 </script>
 </body>
 </html>
