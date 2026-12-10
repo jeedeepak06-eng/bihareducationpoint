@@ -23,18 +23,57 @@ nav{background:var(--red);display:flex;gap:0;overflow-x:auto;padding:0 3%;white-
 footer{background:#050505;color:#fff;border-top:3px solid var(--red);margin-top:25px;padding:24px 4% 10px}.footergrid{max-width:1320px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:22px}.footergrid h3{font-size:15px}.footergrid a{display:block;color:#ddd;text-decoration:none;font-size:12px;margin:9px 0}.copyright{text-align:center;border-top:1px solid #333;margin-top:18px;padding-top:12px;font-size:11px;color:#aaa}
 .admin{background:#fff;border:1px solid var(--line);padding:18px;margin:20px 0;border-radius:7px}.admin h2{margin-top:0}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.formgrid input,.formgrid select,.formgrid textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:5px}.formgrid textarea{grid-column:1/-1}.formgrid button{background:var(--blue);color:#fff;border:0;padding:12px;border-radius:5px;font-weight:bold}.wide{grid-column:1/-1}.status{background:#f1f5f9;padding:10px;margin:10px 0;font-size:13px}.adminrow{border:1px solid var(--line);padding:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.edit{background:#e0edff;color:#0846a0;border:0;padding:7px 10px;border-radius:4px}.delete{background:#fee2e2;color:#991b1b;border:0;padding:7px 10px;border-radius:4px}.comment-note{background:#f5f7fa;padding:12px;border:1px solid var(--line);font-size:13px;color:#59677d}
 .field-manager{border:1px solid #cbd5e1;background:#f8fafc;padding:14px;border-radius:6px;margin:14px 0}.field-manager .field-row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}.field-manager input,.field-manager select{padding:9px;border:1px solid #cbd5e1;border-radius:4px;max-width:100%}.dynamic-field{display:flex;flex-direction:column;gap:5px}.dynamic-field label{font-size:13px;font-weight:bold}.dynamic-field input,.dynamic-field textarea,.dynamic-field select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:5px}.social-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.social-links a{display:inline-block;background:#17243b;color:#fff;border-radius:5px;padding:8px 12px;text-decoration:none;font-size:13px;font-weight:bold}.social-links a:hover{background:#0757c9}.custom-article-field{background:#f5f7fa;border:1px solid var(--line);padding:10px;margin:8px 0;white-space:pre-wrap}.backtop{position:fixed;right:14px;bottom:14px;background:#082f79;color:#fff;text-decoration:none;padding:9px 12px;border-radius:4px}
+
+/* Professional separate admin experience */
+.admin-entry{display:inline-flex;align-items:center;gap:7px;color:#fff!important;text-decoration:none;background:#ffffff1c;border:1px solid #ffffff55;border-radius:999px;padding:8px 12px;font-weight:700}
+.admin-entry:hover{background:#ffffff30}
+.admin-screen{max-width:1180px;margin:24px auto;padding:0 14px}
+.admin-login-card{max-width:460px;margin:35px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 12px 35px #092f7815}
+.admin-login-card .login-emblem{width:62px;height:62px;border-radius:18px;background:#eaf2ff;color:var(--blue);display:grid;place-items:center;font-size:30px;margin:0 auto 14px}
+.admin-login-card h2{text-align:center;margin:0 0 7px;color:var(--navy)}
+.admin-login-card .login-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 22px}
+.admin-login-card input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0 12px}
+.admin-login-card button{width:100%;padding:13px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:700}
+.admin-dashboard{background:#f7f9fd;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 28px #0b2b5510}
+.admin-dash-head{background:linear-gradient(110deg,#082f70,#0757c9);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.admin-dash-head h2{margin:0 0 5px;font-size:22px}
+.admin-dash-head p{margin:0;color:#dbeafe;font-size:13px}
+.admin-dash-head .btn{background:#fff;color:#0b3d86!important}
+.admin-dash-body{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:650px}
+.admin-sidebar{background:#fff;border-right:1px solid var(--line);padding:14px}
+.admin-nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:11px 12px;color:#334155;font-weight:600;font-size:13px;margin:3px 0;cursor:pointer}
+.admin-nav-btn:hover,.admin-nav-btn.active{background:#eaf2ff;color:#0649a5}
+.admin-content{padding:20px;min-width:0}
+.admin-section{display:none}.admin-section.active{display:block}
+.admin-section h3{margin:0 0 6px;color:#102f68;font-size:20px}
+.admin-section .section-desc{color:var(--muted);font-size:13px;margin:0 0 18px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.admin-stat{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px}
+.admin-stat span{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.admin-stat strong{font-size:25px;color:#123b75}
+.admin-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-shortcut{background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px;text-align:left;cursor:pointer}
+.admin-shortcut b{display:block;color:#153d78;margin-bottom:5px}
+.admin-shortcut small{color:var(--muted)}
+.admin-placeholder{background:#fff;border:1px dashed #b7c6dc;border-radius:10px;padding:18px;color:#526176;font-size:13px}
+#admin-login{display:none!important}
+body.admin-mode .topline,body.admin-mode .header,body.admin-mode nav,body.admin-mode .wrap,body.admin-mode footer,body.admin-mode .backtop{display:none!important}
+body.admin-mode #adminPortal{display:block!important}
+@media(max-width:800px){.admin-dash-body{grid-template-columns:1fr}.admin-sidebar{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);gap:5px}.admin-nav-btn{white-space:nowrap;width:auto;flex:0 0 auto}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.admin-content{padding:13px}.admin-stats{gap:8px}.admin-stat{padding:11px}.admin-stat strong{font-size:21px}.admin-shortcuts{grid-template-columns:1fr}.admin-login-card{margin:20px auto;padding:20px}}
+
 @media(max-width:900px){.homegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shortcuts{grid-template-columns:repeat(4,1fr)}.article-layout{grid-template-columns:minmax(0,1fr) 250px}.footergrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:620px){.topline{justify-content:center;text-align:center}.header{justify-content:center;text-align:center}.brand{justify-content:center}.search{width:100%;justify-content:center}.search input{width:70%}.homegrid{grid-template-columns:1fr}.shortcuts{grid-template-columns:repeat(3,1fr)}.article-layout{grid-template-columns:1fr}.related-grid{grid-template-columns:repeat(2,1fr)}.footergrid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.formgrid textarea,.wide{grid-column:auto}.article-copy{font-size:15px}}
 </style>
 </head>
 <body>
-<div class="topline"><strong>📢 Bihar Education Point — Education Updates at One Place</strong><span><a href="#admin-login" style="color:#fff;text-decoration:none">🔐 Admin Login</a> | Learn • Grow • Succeed</span></div>
+<div class="topline"><strong>📢 Bihar Education Point — Education Updates at One Place</strong><span><a class="admin-entry" href="#admin-login" aria-label="Admin Login">🔐 Admin Login</a> <span> | Learn • Grow • Succeed</span></span></div>
 <header class="header" id="top">
   <div class="brand"><div class="brandmark" id="siteLogoMark">🎓</div><div><h1>Bihar Education Point</h1><p>EDUCATION INFORMATION PORTAL OF BIHAR</p></div></div>
   <form class="search" id="searchForm"><input id="searchBox" placeholder="Search jobs, results, scholarship..." aria-label="Search"><button>Search</button></form>
 </header>
 <nav>
-  <a href="#" data-home>Home</a><a href="#latest">Latest Update</a><a href="#jobs">Latest Jobs</a><a href="#results">Results</a><a href="#admitcard">Admit Card</a><a href="#scholarship">Scholarship</a><a href="#admission">Admission</a><a href="#answerkey">Answer Key</a><a href="#admin-login">Admin</a>
+  <a href="#" data-home>Home</a><a href="#latest">Latest Update</a><a href="#jobs">Latest Jobs</a><a href="#results">Results</a><a href="#admitcard">Admit Card</a><a href="#scholarship">Scholarship</a><a href="#admission">Admission</a><a href="#answerkey">Answer Key</a>
 </nav>
 <div class="wrap">
   <div class="ticker"><b>BREAKING NEWS</b><span id="tickerText">Bihar Education Point पर सभी शिक्षा और सरकारी नौकरी की जानकारी प्राप्त करें।</span></div>
@@ -54,38 +93,53 @@ footer{background:#050505;color:#fff;border-top:3px solid var(--red);margin-top:
     </div>
   </div>
   <div id="articleView" class="hidden"></div>
-  <section class="admin" id="admin-login">
-    <h2>🔐 Admin Login</h2><p style="color:#64748b;font-size:13px">Website management is restricted to the authorized administrator. Visitors can only read published posts.</p>
-    <form id="loginForm"><div class="formgrid"><input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin Email"><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin Password"><button type="submit">Login</button></div></form>
-    <div id="loginStatus" class="status">Visitor mode: read-only access.</div>
-    <div id="adminArea" class="hidden">
-      <h2>👑 Admin Dashboard</h2><p id="adminIdentity"></p><button id="logoutBtn" class="btn" type="button">Logout</button>
-      <section class="field-manager" id="socialManager">
-        <h3>🌐 Website Logo & Social Media Links</h3>
-        <p style="font-size:13px;color:#64748b">Logo का direct image URL और अपने Instagram, YouTube, Facebook तथा WhatsApp Channel के लिंक डालें। Logo वेबसाइट के Header में दिखेगा और Social Links Footer में।</p>
-        <div class="formgrid">
-          <input id="siteLogoUrl" type="url" class="wide" placeholder="Website Logo Image URL (https://...)">
-          <input id="socialInstagram" type="url" placeholder="Instagram URL (https://...)">
-          <input id="socialYoutube" type="url" placeholder="YouTube URL (https://...)">
-          <input id="socialFacebook" type="url" placeholder="Facebook URL (https://...)">
-          <input id="socialWhatsapp" type="url" placeholder="WhatsApp Channel URL (https://...)">
-          <button type="button" id="saveSocialLinks" class="wide">Save Website Logo & Social Links</button>
-        </div>
-        <p id="socialStatus" class="status">Social links load हो रहे हैं...</p>
-      </section>
-      <section class="field-manager" id="fieldManager">
-        <h3>⚙️ Post Form Field Manager</h3>
-        <p style="font-size:13px;color:#64748b">यहाँ से Post Form में नए fields जोड़ें। बदलाव सभी Admin Post Forms पर लागू होंगे। पुराने fields सुरक्षित रहेंगे।</p>
-        <div id="managedFieldList"></div>
-        <div class="formgrid" style="margin-top:12px">
-          <input id="newFieldLabel" placeholder="नए Field का नाम (जैसे: Internship Link)">
-          <select id="newFieldType"><option value="text">Text</option><option value="textarea">Long Text / Description</option><option value="url">URL / Link</option><option value="date">Date</option><option value="number">Number</option></select>
-          <label class="wide" style="font-size:13px"><input id="newFieldRequired" type="checkbox" style="width:auto"> इस Field को Mandatory रखें</label>
-          <button type="button" id="addFieldBtn">＋ Add Field to Post Form</button>
-        </div>
-        <p id="fieldManagerStatus" class="status">Fields load हो रहे हैं...</p>
-      </section>
-      <hr><h3 id="formHeading">➕ Publish New Article</h3>
+  </div>
+
+<div id="adminPortal" class="admin-screen hidden">
+  <div id="adminLoginView" class="admin-login-card">
+    <div class="login-emblem">🔐</div>
+    <h2>Admin Login</h2>
+    <p class="login-sub">Bihar Education Point · Authorized access only</p>
+        <form id="loginForm"><div class="formgrid"><input id="adminEmail" type="email" autocomplete="username" required placeholder="Admin Email"><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Admin Password"><button type="submit">Login</button></div></form>
+
+        <div id="loginStatus" class="status">Visitor mode: read-only access.</div>
+
+    <p style="font-size:12px;color:#64748b;text-align:center;margin:16px 0 0"><a href="#" id="backToWebsite">← Back to Website</a></p>
+  </div>
+  <div id="adminDashboardView" class="admin-dashboard hidden">
+    <div class="admin-dash-head">
+      <div><h2>👑 Admin Dashboard</h2><p id="adminIdentity"></p></div>
+      <button id="logoutBtn" class="btn" type="button">Logout</button>
+    </div>
+    <div class="admin-dash-body">
+      <aside class="admin-sidebar" aria-label="Admin navigation">
+        <button class="admin-nav-btn active" data-admin-tab="overview">▦ Overview</button>
+        <button class="admin-nav-btn" data-admin-tab="articles">✚ Publish Article</button>
+        <button class="admin-nav-btn" data-admin-tab="manage">▤ Manage Articles</button>
+        <button class="admin-nav-btn" data-admin-tab="pdf">▣ PDF Store</button>
+        <button class="admin-nav-btn" data-admin-tab="branding">🌐 Logo & Social Links</button>
+        <button class="admin-nav-btn" data-admin-tab="fields">⚙ Post Form Fields</button>
+        <button class="admin-nav-btn" data-admin-tab="tools">☷ More Tools</button>
+      </aside>
+      <main class="admin-content">
+        <section class="admin-section active" data-admin-panel="overview">
+          <h3>Overview</h3><p class="section-desc">आपकी वेबसाइट का संक्षिप्त विवरण और जरूरी कार्य।</p>
+          <div class="admin-stats">
+            <div class="admin-stat"><span>Total Articles</span><strong id="adminTotalPosts">0</strong></div>
+            <div class="admin-stat"><span>PDF Materials</span><strong>—</strong></div>
+            <div class="admin-stat"><span>Payment Orders</span><strong>—</strong></div>
+            <div class="admin-stat"><span>Website Views</span><strong>—</strong></div>
+          </div>
+          <div class="admin-shortcuts">
+            <button class="admin-shortcut" data-open-tab="articles"><b>＋ Publish New Article</b><small>नई शिक्षा या नौकरी की सूचना प्रकाशित करें।</small></button>
+            <button class="admin-shortcut" data-open-tab="manage"><b>▤ Manage Articles</b><small>पहले से प्रकाशित पोस्ट Edit या Delete करें।</small></button>
+            <button class="admin-shortcut" data-open-tab="branding"><b>🌐 Website Branding</b><small>Logo और Social Media Links अपडेट करें।</small></button>
+            <button class="admin-shortcut" data-open-tab="pdf"><b>▣ PDF Store</b><small>PDF Store की तैयारी और आगे का सेटअप।</small></button>
+          </div>
+        </section>
+        <section class="admin-section" data-admin-panel="articles">
+          <h3>Publish New Article</h3><p class="section-desc">नया पोस्ट प्रकाशित करें या पुराने पोस्ट को अपडेट करें।</p>
+                <hr><h3 id="formHeading">➕ Publish New Article</h3>
       <form id="postForm"><input id="editId" type="hidden">
         <div class="formgrid">
           <input id="title" required placeholder="Article Title">
@@ -108,10 +162,65 @@ footer{background:#050505;color:#fff;border-top:3px solid var(--red);margin-top:
           <button type="submit" id="savePostBtn">Publish Article</button><button type="button" id="cancelEditBtn" class="hidden" style="background:#64748b">Cancel Edit</button>
         </div>
       </form>
-      <p id="formStatus" class="status"></p><h3>Manage Published Articles</h3><div id="managePosts"></div>
+      <p id="formStatus" class="status"></p>
+        </section>
+        <section class="admin-section" data-admin-panel="manage">
+          <h3>Manage Published Articles</h3><p class="section-desc">प्रकाशित पोस्ट को Edit या Delete करें।</p>
+          <div id="managePosts"></div>
+        </section>
+        <section class="admin-section" data-admin-panel="pdf">
+          <h3>PDF Store Management</h3><p class="section-desc">PDF सामग्री और उसकी कीमतें मैनेज करने का सेक्शन।</p>
+          <div class="admin-placeholder"><b>Demo / Coming Soon</b><p>अभी Firebase Storage Blaze Plan और अभिभावक द्वारा Razorpay अकाउंट की व्यवस्था उपलब्ध नहीं है। इसलिए PDF Upload, वास्तविक खरीद और पेमेंट चालू नहीं हैं। बाद में सुरक्षित Backend, Payment Verification और PDF Download जोड़ेंगे।</p></div>
+        </section>
+        <section class="admin-section" data-admin-panel="branding">
+          <h3>Website Logo & Social Media</h3><p class="section-desc">Header Logo और Footer Social Links अपडेट करें।</p>
+                <section class="field-manager" id="socialManager">
+        <h3>🌐 Website Logo & Social Media Links</h3>
+        <p style="font-size:13px;color:#64748b">Logo का direct image URL और अपने Instagram, YouTube, Facebook तथा WhatsApp Channel के लिंक डालें। Logo वेबसाइट के Header में दिखेगा और Social Links Footer में।</p>
+        <div class="formgrid">
+          <input id="siteLogoUrl" type="url" class="wide" placeholder="Website Logo Image URL (https://...)">
+          <input id="socialInstagram" type="url" placeholder="Instagram URL (https://...)">
+          <input id="socialYoutube" type="url" placeholder="YouTube URL (https://...)">
+          <input id="socialFacebook" type="url" placeholder="Facebook URL (https://...)">
+          <input id="socialWhatsapp" type="url" placeholder="WhatsApp Channel URL (https://...)">
+          <button type="button" id="saveSocialLinks" class="wide">Save Website Logo & Social Links</button>
+        </div>
+        <p id="socialStatus" class="status">Social links load हो रहे हैं...</p>
+      </section>
+
+        </section>
+        <section class="admin-section" data-admin-panel="fields">
+          <h3>Post Form Field Manager</h3><p class="section-desc">अपने Article Form में अतिरिक्त Fields जोड़ें।</p>
+                <section class="field-manager" id="fieldManager">
+        <h3>⚙️ Post Form Field Manager</h3>
+        <p style="font-size:13px;color:#64748b">यहाँ से Post Form में नए fields जोड़ें। बदलाव सभी Admin Post Forms पर लागू होंगे। पुराने fields सुरक्षित रहेंगे।</p>
+        <div id="managedFieldList"></div>
+        <div class="formgrid" style="margin-top:12px">
+          <input id="newFieldLabel" placeholder="नए Field का नाम (जैसे: Internship Link)">
+          <select id="newFieldType"><option value="text">Text</option><option value="textarea">Long Text / Description</option><option value="url">URL / Link</option><option value="date">Date</option><option value="number">Number</option></select>
+          <label class="wide" style="font-size:13px"><input id="newFieldRequired" type="checkbox" style="width:auto"> इस Field को Mandatory रखें</label>
+          <button type="button" id="addFieldBtn">＋ Add Field to Post Form</button>
+        </div>
+        <p id="fieldManagerStatus" class="status">Fields load हो रहे हैं...</p>
+      </section>
+
+        </section>
+        <section class="admin-section" data-admin-panel="tools">
+          <h3>More Management Tools</h3><p class="section-desc">आगे जोड़े जा सकने वाले उपयोगी विकल्प।</p>
+          <div class="admin-shortcuts">
+            <div class="admin-placeholder"><b>Notice & Announcement</b><p>Homepage notice/ticker management — आगे जोड़ा जा सकता है।</p></div>
+            <div class="admin-placeholder"><b>Analytics & Reports</b><p>वास्तविक page views के लिए analytics integration आवश्यक है।</p></div>
+            <div class="admin-placeholder"><b>Orders & Payments</b><p>Razorpay live integration और verified order records के बाद उपलब्ध होगा।</p></div>
+            <div class="admin-placeholder"><b>Backup & Security</b><p>Firestore backup और access review के लिए अलग सुरक्षित setup आवश्यक है।</p></div>
+            <div class="admin-placeholder"><b>User Management</b><p>अभी public visitor accounts नहीं हैं; इसलिए यह सुविधा सक्रिय नहीं है।</p></div>
+            <div class="admin-placeholder"><b>Contact & Feedback</b><p>Contact form/data source जोड़ने के बाद messages यहाँ दिखाए जा सकते हैं।</p></div>
+          </div>
+        </section>
+      </main>
     </div>
-  </section>
+  </div>
 </div>
+
 <footer><div class="footergrid">
   <div><div id="footerLogoMark" style="font-size:27px">🎓</div><h2>Bihar Education Point</h2><p style="font-size:12px;color:#ccc;line-height:1.6">bihareducationpoint.netlify.app पर सरकारी नौकरी, रिजल्ट, एडमिट कार्ड, स्कॉलरशिप और शिक्षा से जुड़ी जानकारी प्राप्त करें। Official notification जरूर जाँचें।</p></div>
   <div><h3>Quick Links</h3><a href="#latest">Latest Updates</a><a href="#jobs">Latest Jobs</a><a href="#results">Results</a><a href="#admitcard">Admit Card</a><a href="#scholarship">Scholarship</a></div>
@@ -169,9 +278,10 @@ function renderArticle(id){
  view.appendChild(textEl("div","Comments are not enabled. Visitors can read published information only.","comment-note"));
  if(isAdmin){const adminBar=textEl("div","","admin");adminBar.appendChild(textEl("strong","Admin controls"));const eb=textEl("button","Edit Article","edit");eb.onclick=()=>fillForm(p);const dbtn=textEl("button","Delete Article","delete");dbtn.onclick=()=>deletePost(p);adminBar.append(eb,dbtn);view.appendChild(adminBar)}
 }
-function route(){const m=location.hash.match(/^#article\/(.+)$/);if(m)renderArticle(decodeURIComponent(m[1]));else{$("articleView").classList.add("hidden");$("homeView").classList.remove("hidden")}}
+function showAdminTab(tab){document.querySelectorAll("[data-admin-panel]").forEach(x=>x.classList.toggle("active",x.dataset.adminPanel===tab));document.querySelectorAll("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x.dataset.adminTab===tab));}
+function route(){const m=location.hash.match(/^#article\/(.+)$/);const admin=location.hash==="#admin-login";document.body.classList.toggle("admin-mode",admin);$("adminPortal").classList.toggle("hidden",!admin);if(admin){$("adminLoginView").classList.toggle("hidden",isAdmin);$("adminDashboardView").classList.toggle("hidden",!isAdmin);if(isAdmin)showAdminTab("overview");return}if(m)renderArticle(decodeURIComponent(m[1]));else{$("articleView").classList.add("hidden");$("homeView").classList.remove("hidden")}}
 async function loadPosts(){try{const snap=await postsRef.get();posts=snap.docs.map(d=>({id:d.id,...d.data()}));posts.sort((a,b)=>{const ta=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0,tb=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return tb-ta});renderHome();renderManage();route()}catch(e){console.error(e);$("loginStatus").textContent="Posts load नहीं हो पाए। Firestore Rules और Internet connection जाँचें: "+e.message}}
-function renderManage(){const box=$("managePosts");if(!box)return;box.replaceChildren();if(!isAdmin)return;posts.forEach(p=>{const row=textEl("div","","adminrow"),left=textEl("span",(p.title||"Untitled")+" — "+(p.category||""));const edit=textEl("button","Edit","edit");edit.onclick=()=>fillForm(p);const del=textEl("button","Delete","delete");del.onclick=()=>deletePost(p);row.append(left,edit,del);box.appendChild(row)})}
+function renderManage(){const box=$("managePosts");if(!box)return;box.replaceChildren();if(!isAdmin)return;const count=$("adminTotalPosts");if(count)count.textContent=posts.length;posts.forEach(p=>{const row=textEl("div","","adminrow"),left=textEl("span",(p.title||"Untitled")+" — "+(p.category||""));const edit=textEl("button","Edit","edit");edit.onclick=()=>fillForm(p);const del=textEl("button","Delete","delete");del.onclick=()=>deletePost(p);row.append(left,edit,del);box.appendChild(row)})}
 const BUILTIN_FIELD_IDS=new Set(["title","category","imageUrl","publishDate","shortDescription","fullArticle","importantDates","eligibility","applicationFee","ageLimit","vacancyDetails","applyUrl","infoUrl","applyLabel","infoLabel"]);
 function fieldKey(label){return "custom_"+label.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,45)}
 async function loadCustomFieldDefs(){
@@ -206,8 +316,12 @@ $("saveSocialLinks").addEventListener("click",async()=>{if(!isAdmin||!currentUse
 loadSocialLinks();
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginStatus").textContent="Signing in...";try{const r=await auth.signInWithEmailAndPassword($("adminEmail").value.trim(),$("adminPassword").value);if(r.user.uid!==ADMIN_UID){await auth.signOut();$("loginStatus").textContent="Access denied: this account is not the authorized Admin.";return}$("adminPassword").value=""}catch(err){$("loginStatus").textContent="Login failed: "+err.message}});
 $("logoutBtn").onclick=()=>auth.signOut();
-auth.onAuthStateChanged(async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;$("adminArea").classList.toggle("hidden",!isAdmin);$("loginForm").classList.toggle("hidden",isAdmin);if(isAdmin){$("loginStatus").textContent="Admin authenticated successfully.";$("adminIdentity").textContent="Signed in as: "+(user.email||"Admin");await loadCustomFieldDefs()}else if(user){$("loginStatus").textContent="Unauthorized account. Management disabled.";await auth.signOut()}else{$("loginStatus").textContent="Visitor mode: read-only access."}await loadPosts()});
-$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("searchBox").value.trim().toLowerCase();if(!q)return;const found=posts.find(p=>(p.title||"").toLowerCase().includes(q)||(p.shortDescription||"").toLowerCase().includes(q)||(p.fullArticle||"").toLowerCase().includes(q));if(found)location.hash=articleHref(found).slice(1);else alert("कोई matching article नहीं मिला।")});
+auth.onAuthStateChanged(async user=>{currentUser=user;isAdmin=!!user&&user.uid===ADMIN_UID;$("adminLoginView").classList.toggle("hidden",isAdmin);$("adminDashboardView").classList.toggle("hidden",!isAdmin);$("loginForm").classList.toggle("hidden",isAdmin);if(isAdmin){$("loginStatus").textContent="Admin authenticated successfully.";$("adminIdentity").textContent="Signed in as: "+(user.email||"Admin");await loadCustomFieldDefs()}else if(user){$("loginStatus").textContent="Unauthorized account. Management disabled.";await auth.signOut()}else{$("loginStatus").textContent="Visitor mode: read-only access."}await loadPosts();if(location.hash==="#admin-login")route()});
+
+document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>showAdminTab(b.dataset.adminTab)));
+document.querySelectorAll("[data-open-tab]").forEach(b=>b.addEventListener("click",()=>showAdminTab(b.dataset.openTab)));
+$("backToWebsite").addEventListener("click",e=>{e.preventDefault();location.hash="";});
+\n$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("searchBox").value.trim().toLowerCase();if(!q)return;const found=posts.find(p=>(p.title||"").toLowerCase().includes(q)||(p.shortDescription||"").toLowerCase().includes(q)||(p.fullArticle||"").toLowerCase().includes(q));if(found)location.hash=articleHref(found).slice(1);else alert("कोई matching article नहीं मिला।")});
 document.querySelectorAll("[data-home]").forEach(a=>a.addEventListener("click",()=>{location.hash="";route()}));
 window.addEventListener("hashchange",route);
 </script>
